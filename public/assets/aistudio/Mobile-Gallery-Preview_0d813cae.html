@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160e13">
+<title>Neon Atelier PRO — Mobile Gallery / Velvet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#160e13;--panel:#21151d;--panel2:#2a1b25;--line:#49303d;--text:#f4e9e7;--muted:#b69da7;--rose:#d58b9c;--champ:#e6c9a0;--wine:#74384e;--ease:cubic-bezier(.22,.72,.22,1);--nav-h:70px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#482435 0,transparent 36%),var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;min-height:100vh;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.app-header{position:sticky;top:0;z-index:15;height:64px;display:flex;align-items:center;gap:12px;padding:0 17px;background:#190f15ed;border-bottom:1px solid #49303d;backdrop-filter:blur(16px)}
+.brandmark{width:34px;height:34px;border:1px solid var(--rose);border-radius:11px;display:grid;place-items:center;color:var(--champ);font-size:20px;flex:none}
+.brand{min-width:0}.brand b{display:block;letter-spacing:.15em;font-size:11px}.brand small{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:.16em;margin-top:3px}
+.header-context{margin-left:auto;color:#b99eaa;font:9px 'DM Mono';letter-spacing:.12em;white-space:nowrap}
+.header-search{width:39px;height:39px;border:1px solid var(--line);background:#281923;color:var(--champ);border-radius:50%;font-size:17px;flex:none}
+main{max-width:850px;margin:auto;padding:0 16px 28px}.screen{display:none;animation:screenIn .32s var(--ease)}.screen.active{display:block}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--champ);font:9px 'DM Mono';letter-spacing:.2em;text-transform:uppercase}
+h1{font:500 clamp(35px,10vw,52px)/1.04 'Playfair Display',serif;margin:11px 0 10px;letter-spacing:-.025em}h1 em{color:var(--rose)}h2{font:500 27px 'Playfair Display';margin:0}h3{font:500 21px 'Playfair Display';margin:0}
+.intro{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 23px}
+.hero{padding:27px 0 22px}.hero-art{height:235px;border:1px solid #694253;border-radius:17px;overflow:hidden;position:relative;background:linear-gradient(135deg,#311a28,#81465c 55%,#d28b98);display:flex;align-items:end;padding:19px;isolation:isolate}
+.hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 28%,#f0c9bd66,transparent 35%),linear-gradient(90deg,#160e13a8,transparent);z-index:-1}
+.hero-art strong{font:500 31px 'Playfair Display';display:block}.hero-art small{font:9px 'DM Mono';letter-spacing:.16em;color:#f0d6d8}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:27px 0 14px;gap:10px}.section-head small{font:9px 'DM Mono';color:var(--muted);letter-spacing:.1em}
+.franchise-list{display:grid;gap:12px}.franchise-card{width:100%;min-height:112px;border:1px solid #684353;border-radius:14px;padding:17px;text-align:left;color:var(--text);background:linear-gradient(110deg,#392231,#21151d 72%);position:relative;overflow:hidden}
+.franchise-card:after{content:"↗";position:absolute;right:18px;top:17px;color:var(--champ);font:16px 'DM Mono'}
+.franchise-card b{font:24px 'Playfair Display';display:block}.franchise-card small{display:block;color:#c4a7b3;margin-top:5px}.franchise-card .count{display:block;color:var(--champ);font:9px 'DM Mono';letter-spacing:.13em;margin-top:13px}
+.character-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.character-card{padding:0;min-width:0;border:1px solid #543847;border-radius:13px;overflow:hidden;background:#261923;color:var(--text);text-align:left}
+.character-card img{width:100%;height:190px;object-fit:cover;display:block;background:#281923}
+.character-copy{padding:12px}.character-copy b{font:19px 'Playfair Display';display:block}.character-copy small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.context-row{display:flex;align-items:center;gap:8px;margin:17px 0 13px;color:var(--muted);font:9px 'DM Mono';letter-spacing:.1em;flex-wrap:wrap}
+.back-btn{border:1px solid #62404e;background:#2a1a24;color:#e9d6dc;border-radius:22px;padding:8px 12px;font-size:11px}
+.character-hero{display:grid;grid-template-columns:108px 1fr;gap:15px;align-items:center;padding:16px;border:1px solid #624052;border-radius:15px;background:linear-gradient(120deg,#392231,#21151d);margin:14px 0 20px}
+.character-hero img{width:108px;height:132px;object-fit:cover;border-radius:9px;background:#321e2a}
+.character-hero h1{font-size:30px;margin:5px 0}.character-hero p{font-size:10px;line-height:1.5;color:#c3aab4;margin:0}
+.gallery-tools{display:grid;grid-template-columns:1fr auto;gap:9px;margin:15px 0}
+.search-field{width:100%;border:1px solid #604050;background:#21151d;border-radius:25px;padding:12px 15px;color:white;font-size:12px;min-width:0}
+.filter-trigger{border:1px solid #795062;background:#392330;color:#f5e8e8;border-radius:25px;padding:0 15px;font-size:11px;white-space:nowrap}
+.active-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.active-pill{font:9px 'DM Mono';padding:6px 9px;border-radius:18px;background:#71394f;color:white;border:1px solid #b36c82}
+.art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}
+.art-card{min-width:0;border:0;background:none;color:var(--text);padding:0;text-align:left}
+.art-frame{height:clamp(180px,58vw,310px);max-height:310px;position:relative;overflow:hidden;border-radius:12px;border:1px solid #684353;background:#21151d}
+.art-frame img{width:100%;height:100%;display:block;object-fit:contain;background:#170e14}
+.art-number{position:absolute;top:9px;left:9px;padding:5px 7px;background:#170e14b8;border-radius:5px;color:#fff;font:9px 'DM Mono'}
+.art-meta{display:flex;align-items:start;justify-content:space-between;gap:6px;padding:9px 2px}
+.art-meta b{display:block;font-size:11px;line-height:1.35}.art-meta small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.heart{width:34px;height:34px;flex:none;border:1px solid #765064;border-radius:50%;background:#281923;color:#f3d9df;font-size:17px}
+.heart.saved{background:#8d4962;color:white;border-color:#d58b9c}
+.empty{padding:35px 18px;text-align:center;border:1px dashed #684353;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.7;grid-column:1/-1}
+.bottom-nav{position:fixed;z-index:25;bottom:0;left:0;right:0;min-height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);background:#190f15ed;border-top:1px solid #49303d;backdrop-filter:blur(18px)}
+.nav-btn{border:0;background:transparent;color:#a98d99;display:grid;place-items:center;align-content:center;gap:4px;font-size:9px;letter-spacing:.05em}
+.nav-btn .ico{font-size:19px;line-height:1.1}.nav-btn.active{color:var(--champ)}.nav-btn.active .ico{filter:drop-shadow(0 0 7px #d58b9c66)}
+.scrim{position:fixed;inset:0;background:#080509b8;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:min(82dvh,720px);overflow:auto;background:linear-gradient(160deg,#2a1b25,#1b1118);border:1px solid #795062;border-radius:20px 20px 0 0;padding:13px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s var(--ease);overscroll-behavior:contain}
+.drawer.open{transform:none}.grabber{width:38px;height:4px;background:#80566a;border-radius:5px;margin:0 auto 16px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.drawer-head h2{font-size:25px}
+.close-btn{width:36px;height:36px;border:1px solid #765064;background:#2a1a24;color:#f2e1e6;border-radius:50%;font-size:19px}
+.filter-group{padding:14px 0;border-top:1px solid #49303d}.filter-group label{display:block;color:var(--champ);font:9px 'DM Mono';letter-spacing:.15em;margin-bottom:11px}
+.option-row{display:flex;gap:7px;flex-wrap:wrap}.option{border:1px solid #604050;background:#21151d;color:#d8c2cb;border-radius:22px;padding:9px 13px;font-size:11px}.option.active{background:#74384e;border-color:#d58b9c;color:white}
+.drawer-actions{display:flex;gap:9px;margin-top:17px}.action-btn{flex:1;border:1px solid #795062;background:#392330;color:#f5e8e8;border-radius:10px;padding:12px}.action-btn.primary{background:#a85e75;border-color:#c27d91}
+.viewer{position:fixed;inset:0;z-index:60;background:#080509f5;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));touch-action:pan-y}
+.viewer.open{display:grid;animation:screenIn .2s ease}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px}.viewer-top small{font:9px 'DM Mono';color:#c4a7b3;letter-spacing:.12em}
+.viewer-close{width:42px;height:42px;border:1px solid #765064;background:#281923;color:#fff;border-radius:50%;font-size:22px}
+.viewer-stage{min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
+.viewer-stage img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:52px;border:1px solid #f3dfe055;border-radius:12px;background:#1b101bbd;color:white;font-size:25px;display:grid;place-items:center}
+.viewer-arrow.prev{left:4px}.viewer-arrow.next{right:4px}
+.viewer-bottom{padding:12px 4px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.viewer-bottom b{font:20px 'Playfair Display';display:block}.viewer-bottom small{display:block;color:var(--muted);font:9px 'DM Mono';margin-top:5px}
+.viewer-fav{border:1px solid #795062;background:#392330;color:white;border-radius:24px;padding:10px 14px}
+.toast{position:fixed;z-index:80;left:50%;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#392330;border:1px solid #795062;color:#f5e8e8;padding:10px 15px;border-radius:22px;font-size:11px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){main{padding-left:26px;padding-right:26px}.hero-art{height:270px}.franchise-list{grid-template-columns:repeat(2,minmax(0,1fr))}.character-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.art-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.art-frame{height:320px}.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,100%);border:1px solid #49303d;border-bottom:0;border-radius:18px 18px 0 0}}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}.character-card img{height:160px}.art-grid{gap:11px 8px}.art-frame{height:178px}.header-context{display:none}.character-hero{grid-template-columns:88px 1fr;padding:12px}.character-hero img{width:88px;height:112px}.character-hero h1{font-size:25px}}
+@media(orientation:landscape) and (max-height:520px){:root{--nav-h:58px}.app-header{height:54px}.hero{padding-top:15px}.hero-art{height:150px}.art-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art-frame{height:210px}.character-card img{height:130px}.viewer{grid-template-rows:auto minmax(0,1fr) auto}.viewer-top{padding-bottom:5px}.viewer-bottom{padding-top:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="brandmark">✧</div><div class="brand"><b>NEON ATELIER</b><small>PRO · VELVET GALLERY</small></div>
+  <span class="header-context" id="header-context">DISCOVER</span><button class="header-search" id="header-search" aria-label="Search artwork">⌕</button>
+</header>
+<main>
+<section class="screen active" id="home-screen">
+  <div class="hero"><div class="eyebrow">THE ART OF DISCOVERY</div><h1>Where imagination<br>becomes <em>art.</em></h1><p class="intro">A curated world of character artwork. Follow each universe into the galleries within.</p>
+    <div class="hero-art"><div><small>FEATURED WORLD · NEON ATELIER</small><strong>Worlds to wander.</strong></div></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">EXPLORE THE LIBRARY</div><h2>Choose a universe</h2></div><small id="franchise-total">03 WORLDS</small></div>
+  <div class="franchise-list" id="franchise-list"></div>
+</section>
+<section class="screen" id="franchise-screen">
+  <div class="context-row"><button class="back-btn" data-back="home">← All worlds</button><span id="franchise-crumb">LIBRARY / FRANCHISE</span></div>
+  <div class="eyebrow">A WORLD WITHIN</div><h1 id="franchise-name">Dragon Ball</h1><p class="intro" id="franchise-desc"></p>
+  <div class="section-head"><div><div class="eyebrow">CHARACTER INDEX</div><h2>Meet the characters</h2></div><small id="character-total"></small></div>
+  <div class="character-strip" id="character-list"></div>
+</section>
+<section class="screen" id="character-screen">
+  <div class="context-row"><button class="back-btn" data-back="franchise">← Characters</button><span id="character-crumb">FRANCHISE / CHARACTER</span></div>
+  <div class="character-hero"><img id="character-cover" alt=""><div><div class="eyebrow" id="character-franchise">DRAGON BALL</div><h1 id="character-name">Android 18</h1><p id="character-description"></p></div></div>
+  <div class="section-head"><div><div class="eyebrow">CHARACTER GALLERY</div><h2>Artwork</h2></div><small id="art-count">05 WORKS</small></div>
+  <div class="gallery-tools"><input class="search-field" id="art-search" type="search" placeholder="Search this character's artwork…" autocomplete="off"><button class="filter-trigger" id="open-filters">☷ Filters <span id="filter-count"></span></button></div>
+  <div class="active-filters" id="active-filters"></div>
+  <div class="art-grid" id="art-grid"></div>
+</section>
+<section class="screen" id="favorites-screen">
+  <div class="hero" style="padding-bottom:8px"><div class="eyebrow">YOUR PERSONAL EDIT</div><h1>Your saved <em>world.</em></h1><p class="intro">Artwork you have kept close, gathered in one place.</p></div>
+  <div class="section-head"><h2>Favorites</h2><small id="favorite-total">00 SAVED</small></div><div class="art-grid" id="favorite-grid"></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Primary navigation">
+  <button class="nav-btn active" data-tab="home"><span class="ico">⌂</span><span>DISCOVER</span></button>
+  <button class="nav-btn" data-tab="favorites"><span class="ico">♡</span><span>FAVORITES</span></button>
+  <button class="nav-btn" data-tab="home"><span class="ico">✧</span><span>WORLDS</span></button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="filter-drawer" aria-label="Gallery filters" aria-hidden="true">
+  <div class="grabber"></div><div class="drawer-head"><div><div class="eyebrow">REFINE THE GALLERY</div><h2>Filters</h2></div><button class="close-btn" data-close-drawer aria-label="Close filters">×</button></div>
+  <div class="filter-group"><label>CATEGORY</label><div class="option-row" id="category-options"><button class="option active" data-category="All">All</button><button class="option" data-category="Poses">Poses</button><button class="option" data-category="Portraits">Portraits</button></div></div>
+  <div class="filter-group"><label>LEVEL VISIBILITY</label><div class="option-row" id="level-options"><button class="option active" data-level="All">All levels</button><button class="option" data-level="Show">Show levels</button><button class="option" data-level="Hide">Hide levels</button></div></div>
+  <div class="filter-group"><label>PRESET PRIORITY</label><div class="option-row" id="preset-options"><button class="option active" data-priority="All">All presets</button><button class="option" data-priority="Portrait">Portrait first</button><button class="option" data-priority="Action">Action first</button></div></div>
+  <div class="drawer-actions"><button class="action-btn" id="reset-filters">Reset</button><button class="action-btn primary" id="apply-filters">Show artwork</button></div>
+</section>
+<section class="viewer" id="viewer" aria-modal="true" role="dialog" aria-label="Artwork viewer">
+  <div class="viewer-top"><small id="viewer-index">01 / 05</small><button class="viewer-close" id="close-viewer" aria-label="Close viewer">×</button></div>
+  <div class="viewer-stage" id="viewer-stage"><img id="viewer-image" alt=""><button class="viewer-arrow prev" id="viewer-prev" aria-label="Previous artwork">‹</button><button class="viewer-arrow next" id="viewer-next" aria-label="Next artwork">›</button></div>
+  <div class="viewer-bottom"><div><b id="viewer-title"></b><small id="viewer-subtitle"></small></div><button class="viewer-fav" id="viewer-fav">♡ Save</button></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function portraitSvg({bg1,bg2,hair,skin='#f0c7b4',coat='#263044',accent='#e9c7a2',pose=0}){const shift=[0,9,-8,5,-4][pose%5];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient><radialGradient id="glow"><stop stop-color="${accent}" stop-opacity=".55"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient><linearGradient id="cloth" x2="0" y2="1"><stop stop-color="${coat}"/><stop offset="1" stop-color="#17131e"/></linearGradient></defs><rect width="640" height="900" fill="url(#g)"/><circle cx="430" cy="290" r="260" fill="url(#glow)"/><path d="M0 720Q180 590 330 690T640 620V900H0Z" fill="#130e18" opacity=".42"/><path d="M${160+shift} 900Q170 610 320 570Q490 600 520 900Z" fill="url(#cloth)"/><path d="M235 390Q210 200 320 155Q445 185 430 410L410 570Q320 640 235 550Z" fill="${skin}"/><path d="M208 395Q150 180 292 105Q440 65 465 265Q470 380 415 450L405 300Q365 260 326 260Q270 310 226 450Z" fill="${hair}"/><path d="M240 410Q270 365 300 390M350 390Q380 365 405 405" fill="none" stroke="#573d45" stroke-width="8" stroke-linecap="round"/><path d="M300 475Q330 490 360 470" fill="none" stroke="#9b5d66" stroke-width="7" stroke-linecap="round"/><path d="M255 555Q320 600 390 550L430 650Q320 705 210 650Z" fill="${accent}" opacity=".75"/><path d="M140 900Q170 675 270 630L320 700L370 630Q485 680 520 900Z" fill="url(#cloth)"/><path d="M80 0H560" stroke="${accent}" stroke-opacity=".35" stroke-width="2"/><path d="M60 760L580 170" stroke="white" stroke-opacity=".12" stroke-width="2"/><text x="42" y="840" fill="${accent}" font-family="Georgia" font-size="18" letter-spacing="8" opacity=".75">ATELIER STUDY · ${String(pose+1).padStart(2,'0')}</text></svg>`}
+function svgUrl(o){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(portraitSvg(o))}
+const characters={
+ android18:{name:'Android 18',franchise:'Dragon Ball',subtitle:'The quiet force · Character portrait series',description:'A study in composed strength and understated elegance.',accent:'#c77b8f',works:[['Nocturne / 18','Standing',{bg1:'#3b1728',bg2:'#c16f86',hair:'#e4d7c4',coat:'#263348',accent:'#e6c9a0'}],['Rose Protocol','Sitting',{bg1:'#30253d',bg2:'#9c6c86',hair:'#e7ddc8',coat:'#39404d',accent:'#e4b7bb'}],['Quiet Voltage','Fighting',{bg1:'#171d35',bg2:'#6d719b',hair:'#d7c9b6',coat:'#31364d',accent:'#d5a1a9'}],['Porcelain Hour','Portrait',{bg1:'#59343b',bg2:'#d49b91',hair:'#f0e3ce',coat:'#49303c',accent:'#f0d5bd'}],['After the Storm','Close-up',{bg1:'#252b35',bg2:'#9b7885',hair:'#e3d6c3',coat:'#263044',accent:'#d9b9a7'}]]},
+ bulma:{name:'Bulma',franchise:'Dragon Ball',subtitle:'Inventive spirit · Capsule-era studies',description:'Bright curiosity, restless invention and unmistakable style.',accent:'#7696c4',works:[['Rose Protocol / B','Standing',{bg1:'#25364f',bg2:'#8da9cf',hair:'#4b86c7',coat:'#354a68',accent:'#edc5b8'}],['Capsule Daydream','Sitting',{bg1:'#263e50',bg2:'#8fb6ba',hair:'#4d8bc8',coat:'#38566a',accent:'#e9c9a0'}],['Inventor at Dawn','Fighting',{bg1:'#26304c',bg2:'#8d7caa',hair:'#4a83c4',coat:'#273c58',accent:'#e3b8ad'}],['Blue Hour','Portrait',{bg1:'#24354e',bg2:'#a2b4cf',hair:'#5b91c9',coat:'#384a61',accent:'#f1d6c0'}],['A Little Starlight','Close-up',{bg1:'#4b3858',bg2:'#c18fa6',hair:'#4e87c5',coat:'#333a57',accent:'#f0c9bd'}]]},
+ goku:{name:'Son Goku',franchise:'Dragon Ball',subtitle:'Limitless resolve · Warrior studies',description:'A celebration of motion, focus and boundless energy.',accent:'#d38c5c',works:[['Beyond the Horizon','Standing',{bg1:'#4d2531',bg2:'#e39a59',hair:'#1c1720',coat:'#d65e35',accent:'#f2c88b'}],['Stillness Before','Sitting',{bg1:'#30374e',bg2:'#b17b5c',hair:'#17141a',coat:'#34445a',accent:'#e9c09a'}],['Limit Break','Fighting',{bg1:'#5b1d29',bg2:'#e36b42',hair:'#21151a',coat:'#d45c38',accent:'#f5c77c'}],['Sunlit Resolve','Portrait',{bg1:'#493342',bg2:'#c68a64',hair:'#21151a',coat:'#4a4352',accent:'#f0d0a0'}],['Quiet Flame','Close-up',{bg1:'#332331',bg2:'#a95b4b',hair:'#17141a',coat:'#3e2930',accent:'#e9b77f'}]]},
+ vegeta:{name:'Vegeta',franchise:'Dragon Ball',subtitle:'Royal intensity · Saiyan portrait studies',description:'A precise visual study of pride, discipline and contained power.',accent:'#8e8eb9',works:[['Crown of Silence','Standing',{bg1:'#23263e',bg2:'#7e759e',hair:'#17141d',coat:'#33405a',accent:'#d6c5df'}],['Cold Orbit','Sitting',{bg1:'#202d43',bg2:'#788ea9',hair:'#17141d',coat:'#34475b',accent:'#c5d0dc'}],['Royal Ascent','Fighting',{bg1:'#34233c',bg2:'#a35e78',hair:'#17141d',coat:'#38415b',accent:'#e0b5c5'}],['Violet Hour','Portrait',{bg1:'#30283e',bg2:'#a58bab',hair:'#17141d',coat:'#3d354c',accent:'#e2c6d2'}],['Gravity','Close-up',{bg1:'#1d2638',bg2:'#6d7798',hair:'#17141d',coat:'#2b3b50',accent:'#d4c4dc'}]]},
+ naruto:{name:'Naruto Uzumaki',franchise:'Naruto',subtitle:'Unbreakable spirit · Shinobi studies',description:'A shinobi world of resolve, rivalries and character studies.',accent:'#d58a54',works:[['Hidden Leaf Dawn','Standing',{bg1:'#4a3027',bg2:'#d58a54',hair:'#e9a64f',coat:'#33475a',accent:'#f2d09a'}],['Quiet Resolve','Sitting',{bg1:'#26394a',bg2:'#7295a4',hair:'#e9a64f',coat:'#34465b',accent:'#e9c9a0'}],['Rasengan Study','Fighting',{bg1:'#203a54',bg2:'#4e91bd',hair:'#e9a64f',coat:'#30465d',accent:'#b9dff0'}],['Village Portrait','Portrait',{bg1:'#59403a',bg2:'#c58b69',hair:'#e9a64f',coat:'#3e4654',accent:'#f0d0ad'}],['After the Mission','Close-up',{bg1:'#34313c',bg2:'#9c7868',hair:'#e9a64f',coat:'#303d4b',accent:'#e6c4a0'}]]},
+ spidergwen:{name:'Spider-Gwen',franchise:'Marvel',subtitle:'Across the city · Hero studies',description:'A city-lit sequence of motion, color and character.',accent:'#c77b9d',works:[['Ghost-Spider','Standing',{bg1:'#292b45',bg2:'#b36e91',hair:'#e8dce0',coat:'#3c3655',accent:'#f1c9d6'}],['City in Bloom','Sitting',{bg1:'#25384c',bg2:'#8c7298',hair:'#e8dce0',coat:'#35465b',accent:'#e5b5c8'}],['Webline Motion','Fighting',{bg1:'#282b48',bg2:'#c35d7f',hair:'#e8dce0',coat:'#303b58',accent:'#f0c5d0'}],['Neon Rooftop','Portrait',{bg1:'#29253e',bg2:'#a65b82',hair:'#e8dce0',coat:'#39415a',accent:'#e9c4d1'}],['Midnight Swing','Close-up',{bg1:'#202638',bg2:'#82678d',hair:'#e8dce0',coat:'#30394f',accent:'#d9c1dd'}]]}
+};
+const franchises={
+ 'Dragon Ball':{kind:'Anime',description:'Explore the characters and their individual galleries from this universe.',ids:['android18','bulma','goku','vegeta']},
+ 'Naruto':{kind:'Anime',description:'A shinobi world of resolve, rivalries and character studies.',ids:['naruto']},
+ 'Marvel':{kind:'Comics',description:'Explore heroes and their individual character artwork collections.',ids:['spidergwen']}
+};
+const allArt=Object.entries(characters).flatMap(([id,c])=>c.works.map((w,i)=>({id:id+'-'+i,characterId:id,character:c.name,franchise:c.franchise,title:w[0],preset:w[1],category:['Standing','Sitting','Fighting'].includes(w[1])?'Poses':'Portraits',level:8,src:svgUrl({...w[2],pose:i})})));
+let currentFranchise='Dragon Ball',currentCharacter='android18',screen='home',viewerItems=[],viewerIndex=0,filters={category:'All',level:'All',priority:'All'},favorites=new Set(JSON.parse(localStorage.getItem('na-mobile-favorites')||'[]'));
+function showScreen(name){screen=name;$$('.screen').forEach(x=>x.classList.toggle('active',x.id===name+'-screen'));$$('.nav-btn').forEach(x=>x.classList.toggle('active',(name==='favorites'&&x.dataset.tab==='favorites')||(name!=='favorites'&&x.dataset.tab==='home')));$('#header-context').textContent=name==='home'?'DISCOVER':name==='favorites'?'SAVED':name==='franchise'?'WORLD': 'GALLERY';window.scrollTo({top:0,behavior:'smooth'})}
+function renderFranchises(){const host=$('#franchise-list');host.innerHTML='';Object.entries(franchises).forEach(([name,f])=>{const b=document.createElement('button');b.className='franchise-card';b.innerHTML=`<b>${name}</b><small>${f.kind} · ${f.description}</small><span class="count">${String(f.ids.length).padStart(2,'0')} CHARACTERS</span>`;b.addEventListener('click',()=>openFranchise(name));host.append(b)});$('#franchise-total').textContent=String(Object.keys(franchises).length).padStart(2,'0')+' WORLDS'}
+function characterArt(id){const c=characters[id];return svgUrl({...c.works[0][2],pose:0})}
+function openFranchise(name){currentFranchise=name;const f=franchises[name];$('#franchise-name').textContent=name;$('#franchise-desc').textContent=f.description;$('#franchise-crumb').textContent=f.kind.toUpperCase()+' / FRANCHISE';$('#character-total').textContent=String(f.ids.length).padStart(2,'0')+' CHARACTERS';const host=$('#character-list');host.innerHTML='';f.ids.forEach(id=>{const c=characters[id],b=document.createElement('button');b.className='character-card';b.innerHTML=`<img loading="lazy" alt="${c.name} artwork"><div class="character-copy"><b>${c.name}</b><small>${c.subtitle}</small></div>`;b.querySelector('img').src=characterArt(id);b.addEventListener('click',()=>openCharacter(id));host.append(b)});showScreen('franchise')}
+function openCharacter(id){currentCharacter=id;const c=characters[id];$('#character-cover').src=characterArt(id);$('#character-cover').alt=c.name;$('#character-name').textContent=c.name;$('#character-franchise').textContent=c.franchise.toUpperCase();$('#character-description').textContent=c.description;$('#character-crumb').textContent=c.franchise.toUpperCase()+' / CHARACTER';$('#art-search').value='';renderCharacterGallery();showScreen('character')}
+function filteredArt(items){let arr=items.filter(a=>(filters.category==='All'||a.category===filters.category));if(filters.priority==='Portrait')arr.sort((a,b)=>(b.category==='Portraits')-(a.category==='Portraits'));if(filters.priority==='Action')arr.sort((a,b)=>(b.preset==='Fighting')-(a.preset==='Fighting'));return arr}
+function makeArtCard(item,index){const b=document.createElement('button');b.className='art-card';b.innerHTML=`<div class="art-frame"><img loading="${index<4?'eager':'lazy'}" alt="${item.character} — ${item.title}"><span class="art-number">${String(index+1).padStart(2,'0')}</span></div><div class="art-meta"><div><b>${item.title}</b><small>${item.preset} · ${item.character}</small></div><button class="heart ${favorites.has(item.id)?'saved':''}" aria-label="Toggle favorite">${favorites.has(item.id)?'♥':'♡'}</button></div>`;b.querySelector('img').src=item.src;b.addEventListener('click',e=>{if(e.target.closest('.heart')){e.stopPropagation();toggleFavorite(item.id);e.target.closest('.heart').classList.toggle('saved',favorites.has(item.id));e.target.closest('.heart').textContent=favorites.has(item.id)?'♥':'♡';return}openViewer(itemsForViewer(),itemsForViewer().findIndex(x=>x.id===item.id))});return b}
+function itemsForViewer(){const q=$('#art-search').value.trim().toLowerCase();return filteredArt(characters[currentCharacter].works.map((w,i)=>allArt.find(a=>a.id===currentCharacter+'-'+i)).filter(Boolean)).filter(a=>!q||(a.title+' '+a.preset).toLowerCase().includes(q))}
+function renderCharacterGallery(){const q=$('#art-search').value.trim().toLowerCase(),base=characters[currentCharacter].works.map((w,i)=>allArt.find(a=>a.id===currentCharacter+'-'+i)).filter(Boolean);let items=filteredArt(base).filter(a=>!q||(a.title+' '+a.preset).toLowerCase().includes(q));$('#art-count').textContent=String(items.length).padStart(2,'0')+' WORKS';$('#filter-count').textContent=filters.category!=='All'||filters.level!=='All'||filters.priority!=='All'?' · ACTIVE':'';const active=[];if(filters.category!=='All')active.push(filters.category);if(filters.level!=='All')active.push('Levels '+filters.level.toLowerCase());if(filters.priority!=='All')active.push(filters.priority+' priority');$('#active-filters').innerHTML=active.map(x=>`<span class="active-pill">${x}</span>`).join('');const host=$('#art-grid');host.innerHTML='';if(!items.length){host.innerHTML='<div class="empty">No artwork matches this search.<br>Try another term or reset your filters.</div>';return}items.forEach((a,i)=>{const card=makeArtCard(a,i);if(filters.level==='Show'){const n=document.createElement('span');n.className='art-number';n.textContent='LVL 08';card.querySelector('.art-frame').append(n)}host.append(card)})}
+function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);localStorage.setItem('na-mobile-favorites',JSON.stringify([...favorites]));renderFavorites();toast(favorites.has(id)?'Added to Favorites':'Removed from Favorites')}
+function renderFavorites(){const host=$('#favorite-grid');host.innerHTML='';const items=allArt.filter(a=>favorites.has(a.id));$('#favorite-total').textContent=String(items.length).padStart(2,'0')+' SAVED';if(!items.length){host.innerHTML='<div class="empty">Your favorites will appear here.<br>Tap the heart on any artwork to save it.</div>';return}items.forEach((a,i)=>host.append(makeArtCard(a,i)))}
+function openViewer(items,index){if(!items.length)return;viewerItems=items;viewerIndex=Math.max(0,index);updateViewer();$('#viewer').classList.add('open');document.body.style.overflow='hidden'}
+function updateViewer(){const a=viewerItems[viewerIndex];$('#viewer-image').src=a.src;$('#viewer-image').alt=a.character+' — '+a.title;$('#viewer-title').textContent=a.title;$('#viewer-subtitle').textContent=a.character+' · '+a.franchise+' · '+a.preset;$('#viewer-index').textContent=String(viewerIndex+1).padStart(2,'0')+' / '+String(viewerItems.length).padStart(2,'0');$('#viewer-fav').textContent=favorites.has(a.id)?'♥ Saved':'♡ Save'}
+function moveViewer(delta){viewerIndex=(viewerIndex+delta+viewerItems.length)%viewerItems.length;updateViewer()}
+function closeViewer(){$('#viewer').classList.remove('open');document.body.style.overflow=''}
+function openDrawer(){$('#scrim').classList.add('open');$('#filter-drawer').classList.add('open');$('#filter-drawer').setAttribute('aria-hidden','false')}
+function closeDrawer(){$('#scrim').classList.remove('open');$('#filter-drawer').classList.remove('open');$('#filter-drawer').setAttribute('aria-hidden','true')}
+function syncFilterButtons(){[['category','category'],['level','level'],['priority','priority']].forEach(([key,attr])=>$$(`[data-${attr}]`).forEach(b=>b.classList.toggle('active',b.dataset[attr]===filters[key])))}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1700)}
+renderFranchises();renderFavorites();
+$$('[data-back="home"]').forEach(b=>b.addEventListener('click',()=>showScreen('home')));
+$$('[data-back="franchise"]').forEach(b=>b.addEventListener('click',()=>openFranchise(currentFranchise)));
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='favorites'){renderFavorites();showScreen('favorites')}else showScreen('home')}));
+$('#header-search').addEventListener('click',()=>{if(screen!=='character'){openFranchise(currentFranchise);openCharacter(currentCharacter)}$('#art-search').focus();toast('Search this character’s gallery')});
+$('#art-search').addEventListener('input',renderCharacterGallery);
+$('#open-filters').addEventListener('click',openDrawer);
+$('#scrim').addEventListener('click',closeDrawer);
+$$('[data-close-drawer]').forEach(b=>b.addEventListener('click',closeDrawer));
+$$('[data-category]').forEach(b=>b.addEventListener('click',()=>{filters.category=b.dataset.category;syncFilterButtons()}));
+$$('[data-level]').forEach(b=>b.addEventListener('click',()=>{filters.level=b.dataset.level;syncFilterButtons()}));
+$$('[data-priority]').forEach(b=>b.addEventListener('click',()=>{filters.priority=b.dataset.priority;syncFilterButtons()}));
+$('#reset-filters').addEventListener('click',()=>{filters={category:'All',level:'All',priority:'All'};syncFilterButtons()});
+$('#apply-filters').addEventListener('click',()=>{renderCharacterGallery();closeDrawer()});
+$('#close-viewer').addEventListener('click',closeViewer);
+$('#viewer-prev').addEventListener('click',()=>moveViewer(-1));$('#viewer-next').addEventListener('click',()=>moveViewer(1));
+$('#viewer-fav').addEventListener('click',()=>{const a=viewerItems[viewerIndex];toggleFavorite(a.id);updateViewer()});
+let touchX=0,touchY=0;$('#viewer-stage').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+$('#viewer-stage').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)moveViewer(dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeDrawer()}if($('#viewer').classList.contains('open')){if(e.key==='ArrowRight')moveViewer(1);if(e.key==='ArrowLeft')moveViewer(-1)}});
+syncFilterButtons();
+</script>
+</body></html>

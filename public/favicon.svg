@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="na-mark-grad" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#E58A42" />
+      <stop offset="52%" stop-color="#DD806A" />
+      <stop offset="100%" stop-color="#D47791" />
+    </linearGradient>
+    <linearGradient id="na-inner-grad" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#E58A42" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#D47791" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#171A1C" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2D3539" stroke-width="1.5" />
+  <g transform="rotate(-8 32 32)">
+    <path
+      d="M 24 14 H 38 A 12 12 0 0 1 50 26 V 38 A 12 12 0 0 1 38 50 H 18 A 4 4 0 0 1 14 46 V 26 A 12 12 0 0 1 26 14 Z"
+      fill="url(#na-inner-grad)"
+      stroke="url(#na-mark-grad)"
+      stroke-width="4.2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 26 22 H 36 A 6 6 0 0 1 42 28 V 36 A 6 6 0 0 1 36 42 H 23 A 2 2 0 0 1 21 40 V 28 A 6 6 0 0 1 27 22 Z"
+      fill="none"
+      stroke="url(#na-mark-grad)"
+      stroke-opacity="0.45"
+      stroke-width="2"
+    />
+  </g>
+</svg>

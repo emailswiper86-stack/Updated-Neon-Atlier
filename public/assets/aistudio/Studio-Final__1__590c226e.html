@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Atelier — Studio / Foundry</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');:root{--bg:#17191b;--side:#1d2022;--panel:#222629;--panel2:#292e31;--line:#3a4145;--text:#e7e9e8;--muted:#929b9f;--orange:#d47745;--champ:#d9c09a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px 'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}.sidebar{background:#1b1e20;border-right:1px solid var(--line);padding:17px 12px;display:flex;flex-direction:column;min-height:100vh}.brand{display:flex;align-items:center;gap:10px;padding:3px 8px 20px}.mark{width:30px;height:30px;border:1px solid var(--orange);display:grid;place-items:center;color:var(--champ);border-radius:7px}.brand b{font:600 12px 'Space Grotesk';letter-spacing:.12em}.brand small{display:block;color:var(--muted);font:9px 'DM Mono';margin-top:3px}.mode{display:flex;gap:4px;padding:4px;background:#141719;border:1px solid var(--line);border-radius:8px;margin-bottom:19px}.mode button{flex:1;padding:9px;border:0;border-radius:5px;background:transparent;color:var(--muted)}.mode .active{background:#553522;color:#f7d5bd}.side-label{font:9px 'DM Mono';letter-spacing:.16em;color:#818b90;padding:14px 9px 7px}.tree button,.toolnav button{width:100%;text-align:left;border:0;background:transparent;color:#b7c0c2;padding:8px 9px;border-radius:5px;display:flex;align-items:center;gap:9px}.tree button:hover,.toolnav button:hover{background:#2a3033}.tree button.selected{background:#34302c;color:#f1d3bf;border-left:2px solid var(--orange)}.tree .indent{padding-left:28px}.tree .deep{padding-left:47px}.count{margin-left:auto;color:#818b90;font:10px 'DM Mono'}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}.main{min-width:0}.topbar{height:57px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:17px;padding:0 22px;background:#1b1e20}.switch{font:10px 'DM Mono';color:var(--orange);letter-spacing:.13em}.crumb{color:#aab2b5}.crumb b{color:#e7e9e8}.search{margin-left:auto;width:min(340px,32vw);background:#111416;border:1px solid #41494d;border-radius:6px;padding:9px 12px;color:white}.avatar{color:var(--champ);font:10px 'DM Mono'}.toolbar{height:54px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 22px;background:#202426}.btn{border:1px solid #485055;background:#2a3033;color:#d8ddde;padding:8px 11px;border-radius:5px;font-size:11px}.btn.primary{background:#a95630;border-color:#c56d40;color:white}.btn.ghost{background:transparent;border-color:transparent;color:#aab2b5}.sep{height:23px;border-left:1px solid #42494d;margin:0 5px}.workspace{padding:17px 22px 30px}.pathline{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.path{font:11px 'DM Mono';color:#9da7aa}.path b{color:#e3e6e5}.path span{padding:0 8px;color:#697276}.heading{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}.heading h1{font:600 25px 'Space Grotesk';margin:0}.heading p{color:var(--muted);margin:5px 0 0;font-size:11px}.viewset{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}.viewset button{border:0;border-right:1px solid var(--line);background:#222729;color:#9ba4a7;padding:8px 11px;font-size:11px}.viewset button:last-child{border:0}.viewset .on{background:#59402f;color:#f5d7c1}.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:14px}.files-area{min-width:0}.filterbar{display:flex;align-items:center;gap:8px;margin-bottom:13px}.filterbar select{background:#242a2d;border:1px solid #41494d;color:#cbd1d2;border-radius:5px;padding:8px}.results{margin-left:auto;color:#899397;font:10px 'DM Mono'}.filegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.file{border:1px solid #394145;background:#222729;border-radius:6px;padding:8px;min-width:0;cursor:pointer;position:relative}.file.selected{border-color:var(--orange);background:#302923;box-shadow:inset 0 0 0 1px #a75a35}.thumb{height:125px;border-radius:4px;display:grid;place-items:center;font:54px Georgia;color:#fff;position:relative;overflow:hidden}.thumb:after{content:'';position:absolute;width:65%;height:150%;border:1px solid #fff8;border-radius:50%;transform:rotate(35deg)}.t1{background:linear-gradient(140deg,#39202b,#b65e68,#e5b2a0)}.t2{background:linear-gradient(140deg,#252b42,#786080,#d3a6ae)}.t3{background:linear-gradient(140deg,#542d34,#d08069,#e9c99f)}.t4{background:linear-gradient(140deg,#1e373a,#5d837b,#c6b99b)}.t5{background:linear-gradient(140deg,#2b1d36,#77445e,#d6a0a8)}.t6{background:linear-gradient(140deg,#19283f,#55708d,#c8aaa6)}.filename{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;margin-top:9px}.filemeta{display:flex;justify-content:space-between;color:#899397;font:9px 'DM Mono';margin-top:5px}.list{display:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}.row{display:grid;grid-template-columns:34px minmax(130px,1fr) 120px 100px 90px;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid #343b3f;color:#b9c1c3;font-size:11px}.row.head{background:#292f32;color:#8e999d;font:9px 'DM Mono';text-transform:uppercase}.mini{height:28px;width:30px;border-radius:3px;background:linear-gradient(140deg,#42232f,#cb8587)}.details{display:none;border:1px solid var(--line);border-radius:6px;overflow:auto}.details table{width:100%;border-collapse:collapse}.details th,.details td{text-align:left;padding:11px;border-bottom:1px solid #343b3f;font-size:11px}.details th{color:#8e999d;font:9px 'DM Mono';background:#292f32}.inspector{background:#202527;border:1px solid #3b4448;border-radius:6px;align-self:start;position:sticky;top:12px}.inspector-head{padding:13px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font:10px 'DM Mono';letter-spacing:.1em}.preview{margin:13px;height:160px;border-radius:5px;background:linear-gradient(145deg,#351522,#a34c68 48%,#e0a6a0);display:grid;place-items:center;font:80px Georgia}.inspector-body{padding:0 14px 15px}.inspector h2{font:600 16px 'Space Grotesk';margin:6px 0}.sub{color:var(--muted);font-size:10px}.field{border-top:1px solid #343d40;padding:10px 0;display:flex;justify-content:space-between;gap:10px;font-size:10px}.field span{color:#899397}.field b{text-align:right;font-weight:500}.tag{display:inline-block;padding:4px 7px;background:#3a3028;border:1px solid #71503b;color:#e0b18e;border-radius:3px;margin:3px 3px 0 0;font:9px 'DM Mono'}.panel-action{display:flex;gap:6px;margin-top:12px}.panel-action button{flex:1}.status{position:fixed;bottom:0;left:238px;right:0;height:25px;border-top:1px solid var(--line);background:#1b1e20;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#7e898d;font:9px 'DM Mono'}@media(max-width:1100px){.layout{grid-template-columns:1fr}.inspector{display:none}.filegrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{min-height:auto;padding:10px;display:block}.brand{padding-bottom:10px}.tree,.toolnav,.side-label{display:none}.mode{margin:0}.topbar{padding:0 12px}.toolbar{overflow:auto;padding:0 12px}.workspace{padding:14px 12px 40px}.filegrid{grid-template-columns:repeat(2,1fr)}.thumb{height:110px}.search{width:40vw}.status{left:0}.row{grid-template-columns:30px 1fr 75px}.row>*:nth-child(n+4){display:none}}
+
+/* B1 workspace shell */
+.nav-group{margin:0 0 5px}.nav-item{position:relative}.nav-item .nav-count{margin-left:auto;color:#818b90;font:10px 'DM Mono'}.nav-item.active{background:#34302c!important;color:#f1d3bf!important;border-left:2px solid var(--orange)}
+.toolbar.asset-toolbar{display:flex}.toolbar{flex-wrap:wrap}.workspace-page{padding:22px 26px 48px;max-width:1500px;margin:0 auto}.page-kicker{font:10px 'DM Mono';letter-spacing:.16em;color:var(--orange);margin-bottom:9px}.page-title{font:600 28px 'Space Grotesk';margin:0}.page-desc{color:var(--muted);margin:6px 0 22px;font-size:12px}.workspace-card{background:#202527;border:1px solid #3b4448;border-radius:7px;padding:18px}.workspace-card h3{font:600 14px 'Space Grotesk';margin:0 0 7px}.workspace-card p{color:var(--muted);font-size:11px;line-height:1.6;margin:0}.composer-shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px}.composer-main{display:grid;gap:14px}.selection-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.selection-card{background:#202527;border:1px solid #3b4448;border-radius:7px;padding:15px;min-height:115px}.selection-card .eyebrow{font:9px 'DM Mono';letter-spacing:.13em;color:#929b9f}.selection-card h3{font:600 15px 'Space Grotesk';margin:9px 0 5px}.selection-card p{font-size:11px;color:var(--muted);margin:0 0 12px}.selection-card button{margin-top:2px}.prompt-placeholder{border:1px dashed #4a5357;border-radius:6px;padding:16px;color:#929b9f;font-size:11px;line-height:1.7;background:#1b2022}.prompt-placeholder strong{display:block;color:#e2e6e5;font:600 12px 'Space Grotesk';margin-bottom:4px}.block-order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.block-chip{padding:11px;background:#292f32;border:1px solid #424b4f;border-radius:5px}.block-chip b{display:block;font:10px 'DM Mono';color:#e0b18e;margin-bottom:5px}.block-chip span{font-size:10px;color:#9ba5a8}.composer-side{display:grid;align-content:start;gap:12px}.side-note{padding:14px;background:#252b2e;border:1px solid #41494d;border-radius:6px}.side-note b{font:11px 'DM Mono';color:#d9c09a;display:block;margin-bottom:8px}.side-note p{font-size:10px;line-height:1.6;color:#a4adaf;margin:0}.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.route-card{background:#202527;border:1px solid #3b4448;border-radius:7px;padding:17px;min-height:135px}.route-card .symbol{font-size:20px;color:var(--orange)}.route-card h3{font:600 14px 'Space Grotesk';margin:12px 0 6px}.route-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}.route-card button{margin-top:13px}.topbar .crumb{white-space:nowrap}.status{z-index:4}
+@media(max-width:1100px){.composer-shell{grid-template-columns:1fr}.composer-side{grid-template-columns:repeat(2,1fr)}.block-order{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{position:relative}.tree,.toolnav{display:block;max-height:250px;overflow:auto}.side-label{display:block}.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{min-height:100vh}.workspace-page{padding:16px 12px 45px}.selection-row,.route-grid{grid-template-columns:1fr}.composer-side{grid-template-columns:1fr}.block-order{grid-template-columns:1fr 1fr}.topbar{gap:8px}.search{min-width:90px}}
+
+/* B2: dark native controls + functional creative workflows */
+select,.filterbar select,.composer-select{appearance:none;-webkit-appearance:none;color-scheme:dark;background-color:#242a2d!important;color:#dce1e2!important;border:1px solid #4a5459!important;border-radius:5px;padding:9px 34px 9px 11px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23c4a58e' stroke-width='1.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
+select:focus,.composer-select:focus{outline:1px solid var(--orange);border-color:var(--orange)!important}
+select option{background:#242a2d;color:#e7e9e8}
+.composer-blocks{display:grid;gap:10px}
+.prompt-block{background:#202527;border:1px solid #3b4448;border-radius:7px;padding:13px}
+.prompt-block label{display:flex;justify-content:space-between;gap:10px;align-items:center;font:10px 'DM Mono';letter-spacing:.08em;color:#e0b18e;margin-bottom:9px}
+.prompt-block label small{color:#899397;letter-spacing:0;font:9px 'DM Mono'}
+.prompt-block textarea{display:block;width:100%;min-height:76px;resize:vertical;background:#171c1e;color:#e7e9e8;border:1px solid #41494d;border-radius:5px;padding:11px;font:11px/1.6 'DM Sans';}
+.prompt-block textarea:focus{outline:1px solid var(--orange);border-color:var(--orange)}
+.prompt-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#171c1e;border:1px solid #41494d;border-radius:6px;padding:13px;color:#cbd1d2;font:11px/1.7 'DM Mono';min-height:65px}
+.source-value{font-size:12px;color:#e8d4c5;margin:8px 0 11px;min-height:18px}
+.picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick-card{background:#202527;border:1px solid #3b4448;border-radius:6px;padding:12px;text-align:left;color:var(--text);min-width:0}
+.pick-card:hover,.pick-card.chosen{border-color:var(--orange);background:#302923}
+.pick-card b{display:block;font:600 12px 'Space Grotesk';margin:7px 0 4px}
+.pick-card small{color:var(--muted);font-size:10px;line-height:1.5}
+.pick-art{height:65px;border-radius:4px;display:grid;place-items:center;font:30px Georgia;background:linear-gradient(135deg,#382530,#98616a,#d3a38d);color:#f5e6dc}
+.pick-card:nth-child(3n+2) .pick-art{background:linear-gradient(135deg,#202c40,#65718b,#c2a6a6)}
+.pick-card:nth-child(3n) .pick-art{background:linear-gradient(135deg,#273a37,#71877b,#c6b99b)}
+.picker-section{margin-top:16px}
+.picker-section h3{font:600 13px 'Space Grotesk';margin:0 0 9px}
+.inline-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.composition-card{background:#202527;border:1px solid #3b4448;border-radius:7px;padding:14px;min-width:0}
+.composition-card.active{border-color:var(--orange);box-shadow:inset 0 0 0 1px #a75a35}
+.composition-card h3{font:600 13px 'Space Grotesk';margin:0 0 9px}
+.composition-card p{font-size:10px;color:var(--muted);line-height:1.5;margin:5px 0}
+.composition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.composition-card .btn{margin-top:9px}
+.empty-state{border:1px dashed #4a5357;border-radius:7px;padding:25px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+.notice{border:1px solid #76543d;background:#302720;color:#e7c2a5;border-radius:5px;padding:9px 11px;font-size:10px;margin:10px 0}
+@media(max-width:850px){.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.composition-grid{grid-template-columns:1fr}}
+
+/* B3 completion: save state, recovery and confirmation affordances */
+.save-row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#a5aeaf;font:9px 'DM Mono';letter-spacing:.08em}
+.save-row #save-status{color:#d9c09a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){.save-row{flex-direction:column}.prompt-block textarea{min-height:90px}}
+
+/* Character + Attire identification */
+.import-shell{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:14px}
+.import-card{background:#202527;border:1px solid #3b4448;border-radius:7px;padding:16px;margin-bottom:12px}
+.import-card h3{font:600 14px 'Space Grotesk';margin:0 0 8px}
+.import-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.import-input{width:100%;background:#171c1e;color:#e7e9e8;border:1px solid #41494d;border-radius:5px;padding:10px;font:11px/1.6 'DM Sans'}
+.import-input:focus{outline:1px solid var(--orange);border-color:var(--orange)}
+.tag-select{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:#171c1e;border:1px solid #41494d;border-radius:6px;min-height:60px}
+.tag-chip{border:1px solid #4b5559;background:#292f32;color:#d5dcdd;border-radius:5px;padding:7px 9px;font:10px 'DM Mono'}
+.tag-chip.start,.tag-chip.end,.tag-chip.in-range{border-color:#bd7046;background:#493024;color:#f3c7a8}
+.tag-chip.start:before{content:'START · ';color:#f1a875}.tag-chip.end:after{content:' · END';color:#f1a875}
+.tag-chip:disabled{opacity:.45;cursor:not-allowed}
+.boundary-help{font:10px 'DM Mono';color:#c5a98f;margin:9px 0}
+.split-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.split-box{background:#171c1e;border:1px solid #41494d;border-radius:5px;padding:11px;min-width:0}
+.split-box label{display:block;color:#d9a47f;font:9px 'DM Mono';letter-spacing:.1em;margin-bottom:8px}
+.split-box div{font:11px/1.7 'DM Mono';overflow-wrap:anywhere;color:#d9dede;min-height:35px}
+.pattern-list{display:grid;gap:8px}
+.pattern-item{padding:10px;border:1px solid #41494d;border-radius:5px;background:#1a2022}
+.pattern-item b{font:11px 'Space Grotesk';display:block;margin-bottom:5px}
+.pattern-item small{color:var(--muted);font:9px 'DM Mono';line-height:1.5}
+.recognition{padding:11px;border:1px solid #76543d;background:#302720;color:#e7c2a5;border-radius:5px;font-size:10px;line-height:1.6;margin:10px 0}
+.import-preview{width:100%;max-height:240px;object-fit:contain;background:#171c1e;border-radius:5px;margin-top:10px}
+@media(max-width:850px){.import-shell{grid-template-columns:1fr}.split-preview{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><div class="mark">✧</div><div><b>NEON ATELIER</b><small>FOUNDRY / WORKSPACE</small></div></div><div class="mode"><button onclick="location.href='Browse-Preview-B4-Final.html'">◉ Browse</button><button class="active">▧ Studio</button></div><div class="side-label">WORKSPACE</div>
+<div class="tree nav-group">
+<button class="nav-item active" data-route="composer">✳　Composer <span class="nav-count">⌘1</span></button>
+<button class="nav-item" data-route="multi">▦　Multi-Composer <span class="nav-count">⌘2</span></button>
+</div>
+<div class="side-label">LIBRARY</div>
+<div class="tree nav-group">
+<button class="nav-item" data-route="assets">▦　Asset Manager <span class="nav-count">248</span></button>
+<button class="nav-item" data-route="characters">♙　Characters <span class="nav-count">—</span></button>
+<button class="nav-item" data-route="presets">◈　Full Presets <span class="nav-count">—</span></button>
+</div>
+<div class="side-label">PERSONAL</div>
+<div class="tree nav-group">
+<button class="nav-item" data-route="pinned">⌑　Pinned <span class="nav-count">12</span></button>
+<button class="nav-item" data-route="favorites">♡　Favorites <span class="nav-count">28</span></button>
+<button class="nav-item" data-route="collections">▤　Collections <span class="nav-count">06</span></button>
+</div>
+<div class="side-label">ASSET CATEGORIES</div>
+<div class="tree nav-group">
+<button class="nav-item" data-route="poses">⌁　Poses</button>
+<button class="nav-item" data-route="attires">▧　Attires</button>
+<button class="nav-item" data-route="bpe">◉　BPE</button>
+<button class="nav-item" data-route="backgrounds">✧　BG + Lighting</button>
+</div>
+<div class="side-label">TOOLS</div>
+<div class="toolnav nav-group">
+<button class="nav-item" data-route="import">⌘　Import / Export</button>
+<button class="nav-item" data-route="settings">⚙　Settings</button>
+</div>
+<div class="sidebar-bottom"><div class="sub" style="padding:10px 8px;font:9px 'DM Mono'">FOUNDRY WORKSPACE · LOCAL</div></div>
+</aside><main class="main"><div class="topbar"><span class="switch">FOUNDRY</span><span class="crumb" id="route-crumb">/　Workspace　/　<b>Composer</b></span><input class="search" placeholder="⌕  Search files and metadata…"><span class="avatar">LOCAL ◉</span></div><div class="toolbar asset-toolbar" id="asset-toolbar"><button class="btn primary">＋ Import</button><button class="btn">▱ New Folder</button><button class="btn">⇧ Export</button><span class="sep"></span><button class="btn">✎ Rename</button><button class="btn">↗ Move</button><button class="btn">⌫ Delete</button><span class="sep"></span><button class="btn ghost">↶ Undo</button><button class="btn ghost">⋯ More</button></div><section class="workspace" id="asset-workspace"><div class="pathline"><div class="path">THIS PC <span>›</span> NEON LIBRARY <span>›</span> <b>ALL ASSETS</b></div><div class="sub">Last indexed: —</div></div><div class="heading"><div><h1>Asset Manager</h1><p>Manage, inspect and organize your creative resources.</p></div><div class="viewset" role="group"><button class="on" data-view="grid">▦ Grid</button><button data-view="list">☷ List</button><button data-view="details">▤ Details</button></div></div><div class="layout"><div class="files-area"><div class="filterbar"><select><option>All categories</option><option>Characters</option><option>Poses</option><option>Attires</option><option>BPE</option><option>BG + Lighting</option><option>Full Presets</option></select><select><option>Recently modified</option><option>Name A–Z</option><option>Category</option><option>Level</option></select><button class="btn">Level Visibility ▾</button><button class="btn">Preset Priority</button><span class="results">248 ITEMS　·　6 SELECTED</span></div><div class="filegrid" id="grid"><div class="file selected" data-name="Android18_Standing.png" data-category="Character" data-preset="Standing" data-date="Today"><div class="thumb t1">◒</div><b class="filename">Android18_Standing.png</b><div class="filemeta"><span>PNG · 2.4 MB</span><span>♡</span></div></div><div class="file" data-name="Android18_Portrait.png" data-category="Character" data-preset="Portrait" data-date="Yesterday"><div class="thumb t2">✳</div><b class="filename">Android18_Portrait.png</b><div class="filemeta"><span>PNG · 1.8 MB</span><span>♡</span></div></div><div class="file" data-name="Bulma_Casual.png" data-category="Character" data-preset="Casual" data-date="Nov 25"><div class="thumb t3">☼</div><b class="filename">Bulma_Casual.png</b><div class="filemeta"><span>PNG · 3.1 MB</span><span>♡</span></div></div><div class="file" data-name="Fighting_Stance.png" data-category="Pose" data-preset="Fighting" data-date="Nov 24"><div class="thumb t4">❋</div><b class="filename">Fighting_Stance.png</b><div class="filemeta"><span>PNG · 2.0 MB</span><span>♡</span></div></div><div class="file" data-name="Rose_Studio_Light.png" data-category="BG + Lighting" data-preset="Rose Studio" data-date="Nov 23"><div class="thumb t5">✧</div><b class="filename">Rose_Studio_Light.png</b><div class="filemeta"><span>PNG · 1.6 MB</span><span>♡</span></div></div><div class="file" data-name="Blue_Hour_Portrait.png" data-category="Full Preset" data-preset="Blue Hour" data-date="Nov 22"><div class="thumb t6">☾</div><b class="filename">Blue_Hour_Portrait.png</b><div class="filemeta"><span>PNG · 2.8 MB</span><span>♡</span></div></div></div><div class="list" id="list"><div class="row head"><span></span><span>Name</span><span>Category</span><span>Modified</span><span>Size</span></div><div class="row"><span class="mini"></span><b>Android18_Standing.png</b><span>Character</span><span>Today</span><span>2.4 MB</span></div><div class="row"><span class="mini"></span><b>Android18_Portrait.png</b><span>Character</span><span>Yesterday</span><span>1.8 MB</span></div><div class="row"><span class="mini"></span><b>Bulma_Casual.png</b><span>Character</span><span>Nov 25</span><span>3.1 MB</span></div><div class="row"><span class="mini"></span><b>Fighting_Stance.png</b><span>Pose</span><span>Nov 24</span><span>2.0 MB</span></div><div class="row"><span class="mini"></span><b>Rose_Studio_Light.png</b><span>BG + Lighting</span><span>Nov 23</span><span>1.6 MB</span></div></div><div class="details" id="details"><table><thead><tr><th>Name</th><th>Category</th><th>Character</th><th>Full Preset</th><th>Level</th><th>Modified</th></tr></thead><tbody><tr><td>Android18_Standing.png</td><td>Character</td><td>Android 18</td><td>Standing</td><td>08</td><td>Today</td></tr><tr><td>Android18_Portrait.png</td><td>Character</td><td>Android 18</td><td>Portrait</td><td>08</td><td>Yesterday</td></tr><tr><td>Bulma_Casual.png</td><td>Character</td><td>Bulma</td><td>Casual</td><td>06</td><td>Nov 25</td></tr><tr><td>Fighting_Stance.png</td><td>Pose</td><td>—</td><td>Fighting</td><td>10</td><td>Nov 24</td></tr></tbody></table></div></div><aside class="inspector"><div class="inspector-head"><span>INSPECTOR</span><span>⌄</span></div><div class="preview">◒</div><div class="inspector-body"><h2 id="inspect-name">Android18_Standing.png</h2><div class="sub">PNG IMAGE　·　2.4 MB　·　2480 × 3508</div><div class="side-label">IDENTITY</div><div class="field"><span>Category</span><b id="inspect-category">Character</b></div><div class="field"><span>Character</span><b>Android 18</b></div><div class="field"><span>Franchise</span><b>Dragon Ball</b></div><div class="field"><span>Full Preset</span><b id="inspect-preset">Standing</b></div><div class="field"><span>Level</span><b>08 / 20</b></div><div class="side-label">TAGS</div><div><span class="tag">portrait</span><span class="tag">studio</span><span class="tag">reference</span></div><div class="side-label">ORIGINAL PROMPT</div><div class="sub" style="line-height:1.6">Original prompt preserved exactly as stored. Open prompt details to inspect all four editable blocks.</div><div class="panel-action"><button class="btn">Open asset</button><button class="btn primary">Edit metadata</button></div></div></aside></div></section><section id="route-workspace" class="workspace-page" hidden></section><div class="status"><span id="status-left">● LOCAL WORKSPACE　　ALL ASSETS</span><span id="status-right">READY　·　SYNC STATUS: LOCAL</span></div></main></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const assetWorkspace=$('#asset-workspace'), routeWorkspace=$('#route-workspace'), assetToolbar=$('#asset-toolbar');
+const routeNames={composer:'Composer',multi:'Multi-Composer',assets:'Asset Manager',characters:'Characters',presets:'Full Presets',pinned:'Pinned',favorites:'Favorites',collections:'Collections',poses:'Poses',attires:'Attires',bpe:'Body + Pose + Expression',backgrounds:'BG + Lighting',import:'Import / Export',settings:'Settings'};
+const characters=[
+ {id:'android18',name:'Android 18',franchise:'Dragon Ball',attires:['Classic Outfit','Casual Outfit','Blue Denim Jacket'],desc:'Cool blonde android · 3 attire options'},
+ {id:'bulma',name:'Bulma',franchise:'Dragon Ball',attires:['Capsule Corp Casual','Adventure Outfit','Lab Coat'],desc:'Inventor · 3 attire options'},
+ {id:'vegeta',name:'Vegeta',franchise:'Dragon Ball',attires:['Saiyan Armor','Training Suit'],desc:'Saiyan prince · 2 attire options'},
+ {id:'original',name:'Original Character',franchise:'Original Characters',attires:['Default Attire','Formal Attire'],desc:'Demo character · 2 attire options'}
+];
+const presets=[
+ {id:'cinematic',name:'Cinematic Portrait',quality:'masterpiece, best quality, highly detailed, sharp focus',bpe:'three-quarter portrait, relaxed confident pose, subtle expression',bg:'cinematic studio background, soft rim lighting, warm key light'},
+ {id:'anime',name:'Anime Illustration',quality:'masterpiece, high quality anime illustration, clean lineart, vivid detail',bpe:'dynamic full-body pose, expressive face, balanced anatomy',bg:'stylized environment, atmospheric depth, dramatic directional lighting'},
+ {id:'studio',name:'Rose Studio Light',quality:'high quality, professional character artwork, refined details',bpe:'standing pose, natural posture, gentle expression',bg:'rose-toned studio backdrop, softbox key light, subtle fill light'},
+ {id:'bluehour',name:'Blue Hour Portrait',quality:'masterpiece, ultra-detailed, professional portrait',bpe:'portrait pose, composed expression, looking toward viewer',bg:'blue hour ambience, cool gradient background, soft cinematic lighting'}
+];
+const STORE='neonAtelierStudioB3';
+let selectedCharacter=null,selectedAttire='',selectedPreset=null,activeRoute='composer',compositions=[],activeCompositionId=null,nextComposition=1;
+let draftBlocks={quality:'',character:'',bpe:'',background:''},storageAvailable=true;
+let learnedAttirePatterns=[],importedAssetRecords=[],pendingImportFile=null,pendingOriginalPrompt='',tagTokens=[],startBoundary=null,endBoundary=null;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function charById(id){return characters.find(c=>c.id===id)||null}
+function presetById(id){return presets.find(p=>p.id===id)||null}
+function characterText(){return selectedCharacter?(selectedCharacter.name+(selectedAttire?', '+selectedAttire:'')):''}
+function blocksFromUI(){return {quality:$('#block-quality')?.value??draftBlocks.quality,character:$('#block-character')?.value??draftBlocks.character,bpe:$('#block-bpe')?.value??draftBlocks.bpe,background:$('#block-background')?.value??draftBlocks.background}}
+function combinedPrompt(blocks=blocksFromUI()){return [blocks.quality,blocks.character,blocks.bpe,blocks.background].filter(x=>String(x).trim()).join(', ')}
+function captureDraft(){if($('#block-quality'))draftBlocks=blocksFromUI();return {characterId:selectedCharacter?.id||null,attire:selectedAttire,presetId:selectedPreset?.id||null,blocks:{...draftBlocks},activeCompositionId}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({version:2,draft:captureDraft(),compositions,nextComposition,learnedAttirePatterns,importedAssetRecords}));storageAvailable=true;updateSaveStatus('SAVED LOCALLY');return true}catch(err){storageAvailable=false;updateSaveStatus('LOCAL SAVE UNAVAILABLE');return false}}
+function updateSaveStatus(label){const el=$('#save-status');if(el)el.textContent=label}
+function restore(){try{const raw=localStorage.getItem(STORE);if(!raw)return;const data=JSON.parse(raw);if(![1,2].includes(data.version))return;learnedAttirePatterns=Array.isArray(data.learnedAttirePatterns)?data.learnedAttirePatterns:[];importedAssetRecords=Array.isArray(data.importedAssetRecords)?data.importedAssetRecords:[];compositions=Array.isArray(data.compositions)?data.compositions:[];nextComposition=Number(data.nextComposition)||compositions.length+1;const d=data.draft||{};selectedCharacter=charById(d.characterId);selectedAttire=d.attire||'';selectedPreset=presetById(d.presetId);draftBlocks={...{quality:'',character:characterText(),bpe:'',background:''},...(d.blocks||{})};activeCompositionId=d.activeCompositionId||null}catch(e){storageAvailable=false}}
+function setBlocks(b){draftBlocks={quality:b?.quality||'',character:b?.character||'',bpe:b?.bpe||'',background:b?.background||''}}
+function sourceSummary(){return `${selectedCharacter?selectedCharacter.name:'No character'}${selectedAttire?' · '+selectedAttire:''}`}
+function composerPage(){return `
+<div class="page-kicker">CREATIVE WORKSPACE / 01</div><h1 class="page-title">Prompt Composer</h1><p class="page-desc">Choose a character and attire, then apply a Full Preset. Each source controls only its assigned prompt blocks.</p>
+<div class="composer-shell"><div class="composer-main">
+<div class="selection-row">
+<div class="selection-card"><div class="eyebrow">SOURCE 01 / CHARACTER + ATTIRE</div><h3 id="character-summary">${esc(sourceSummary())}</h3><p>${selectedCharacter?'Choose or change the attire below.':'Choose a character, then select one of its attires.'}</p><button class="btn" data-action="open-characters">♙ Choose Character & Attire</button><div class="source-value">${selectedAttire?'Attire: '+esc(selectedAttire):'No attire selected'}</div><button class="btn ghost" data-action="clear-character">Clear source</button></div>
+<div class="selection-card"><div class="eyebrow">SOURCE 02 / FULL PRESET</div><h3>${esc(selectedPreset?.name||'No Full Preset selected')}</h3><p>A Full Preset supplies Quality, BPE, and Background + Lighting.</p><button class="btn" data-action="open-presets">◈ Choose Full Preset</button><div class="source-value">${selectedPreset?'Preset applied to 3 blocks':'No preset selected'}</div><button class="btn ghost" data-action="clear-preset">Clear preset source</button></div>
+</div>
+<div class="workspace-card"><div class="page-kicker">PROMPT COMPOSER / EDITABLE BLOCKS</div><h3>Prompt structure</h3><p>Edit each source independently. Manual edits are retained in your local draft until you replace, clear, or reset them.</p>
+<div class="composer-blocks">
+<div class="prompt-block"><label for="block-quality">01 / QUALITY <small>FULL PRESET SOURCE</small></label><textarea id="block-quality" placeholder="Quality prompt terms...">${esc(draftBlocks.quality)}</textarea></div>
+<div class="prompt-block"><label for="block-character">02 / CHARACTER + ATTIRE <small>CHARACTER SOURCE</small></label><textarea id="block-character" placeholder="Character and selected attire...">${esc(draftBlocks.character)}</textarea></div>
+<div class="prompt-block"><label for="block-bpe">03 / BODY + POSE + EXPRESSION (BPE) <small>FULL PRESET SOURCE</small></label><textarea id="block-bpe" placeholder="Body, pose and expression...">${esc(draftBlocks.bpe)}</textarea></div>
+<div class="prompt-block"><label for="block-background">04 / BACKGROUND + LIGHTING <small>FULL PRESET SOURCE</small></label><textarea id="block-background" placeholder="Background and lighting...">${esc(draftBlocks.background)}</textarea></div>
+</div><div class="inline-actions"><button class="btn primary" data-action="save-draft">Save Draft</button><button class="btn" data-action="save-composition">${activeCompositionId?'Update Composition':'Save Composition'}</button><button class="btn" data-action="copy-prompt">Copy Combined Prompt</button><button class="btn" data-action="reset-draft">Reset Draft</button></div>
+<div class="save-row"><span id="save-status">LOCAL DRAFT</span><span>${activeCompositionId?'EDITING SAVED COMPOSITION':'UNSAVED COMPOSITION'}</span></div>
+<div class="page-kicker" style="margin-top:18px">COMBINED PROMPT PREVIEW</div><div class="prompt-preview" id="combined-preview">${esc(combinedPrompt())||'Your combined prompt will appear here.'}</div>
+</div></div>
+<aside class="composer-side"><div class="side-note"><b>SOURCE SEPARATION</b><p>Character + Attire is controlled only by the character picker. Full Preset controls Quality, BPE, and Background + Lighting.</p></div><div class="side-note"><b>LOCAL RECOVERY</b><p>Your draft and saved compositions are stored in this browser using local storage. Export a backup from Multi-Composer before clearing browser data.</p></div><div class="side-note"><b>DEMO DATA</b><p>Sample characters and presets demonstrate the workflow. Production library and backend sync are not connected.</p></div></aside></div>`}
+function characterPicker(){return `<div class="page-kicker">LIBRARY / CHARACTERS</div><h1 class="page-title">Choose Character & Attire</h1><p class="page-desc">Select one character, then choose an attire belonging to that character.</p><div class="picker-grid">${characters.map(c=>`<button class="pick-card ${selectedCharacter?.id===c.id?'chosen':''}" data-character="${c.id}"><div class="pick-art">♙</div><b>${esc(c.name)}</b><small>${esc(c.franchise)}<br>${esc(c.desc)}</small></button>`).join('')}</div><div class="picker-section" id="attire-picker">${selectedCharacter?attirePickerHTML():`<div class="empty-state">Select a character to see its available attires.</div>`}</div><div class="inline-actions"><button class="btn" data-go="composer">Back to Composer</button></div>`}
+function attirePickerHTML(){return `<h3>Attires for ${esc(selectedCharacter.name)}</h3><div class="picker-grid">${selectedCharacter.attires.map(a=>`<button class="pick-card ${selectedAttire===a?'chosen':''}" data-attire="${esc(a)}"><div class="pick-art">▧</div><b>${esc(a)}</b><small>Attire · ${esc(selectedCharacter.name)}</small></button>`).join('')}</div><div class="inline-actions"><button class="btn primary" data-action="confirm-character" ${selectedAttire?'':'disabled'}>Use Character + Attire</button></div>`}
+function presetPicker(){return `<div class="page-kicker">LIBRARY / FULL PRESETS</div><h1 class="page-title">Choose Full Preset</h1><p class="page-desc">Selecting a preset replaces only Quality, BPE, and Background + Lighting.</p><div class="picker-grid">${presets.map(p=>`<button class="pick-card ${selectedPreset?.id===p.id?'chosen':''}" data-preset="${p.id}"><div class="pick-art">◈</div><b>${esc(p.name)}</b><small>Quality · BPE · Background + Lighting</small></button>`).join('')}</div><div class="inline-actions"><button class="btn" data-go="composer">Back to Composer</button><button class="btn ghost" data-action="clear-preset">Clear preset</button></div>`}
+function multiPage(){return `<div class="page-kicker">CREATIVE WORKSPACE / 02</div><h1 class="page-title">Multi-Composer</h1><p class="page-desc">Manage independent compositions. Editing a saved composition updates that composition rather than creating a duplicate.</p><div class="inline-actions" style="margin-bottom:14px"><button class="btn primary" data-action="new-composition">＋ New Composition</button><button class="btn" data-action="add-current">＋ Save Current as Composition</button><button class="btn" data-action="export-backup">⇩ Export Backup</button><button class="btn" data-action="import-backup">⇧ Restore Backup</button><input id="backup-file" type="file" accept="application/json" hidden></div>${compositions.length?`<div class="composition-grid">${compositions.map(c=>`<div class="composition-card ${c.id===activeCompositionId?'active':''}"><h3>Composition ${c.number}</h3><p><b>Character + Attire:</b> ${esc(c.blocks.character||'—')}</p><p><b>Full Preset:</b> ${esc(c.presetName||'—')}</p><p><b>Quality:</b> ${esc(c.blocks.quality||'—')}</p><p><b>BPE:</b> ${esc(c.blocks.bpe||'—')}</p><p><b>BG + Lighting:</b> ${esc(c.blocks.background||'—')}</p><div class="inline-actions"><button class="btn primary" data-edit-composition="${esc(c.id)}">Edit</button><button class="btn" data-copy-composition="${esc(c.id)}">Copy Prompt</button><button class="btn" data-delete-composition="${esc(c.id)}">Delete</button></div></div>`).join('')}</div>`:`<div class="empty-state">No saved compositions yet.<br>Save your current Composer to create the first one.</div>`}<div class="notice">Character + Attire deduplication uses exact string equality. Different capitalization or spacing creates a distinct composition. Data is stored locally in this browser.</div>`}
+
+function splitPromptTags(raw){
+ return String(raw||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+}
+function normalizedTags(raw){return splitPromptTags(raw).map(x=>x.replace(/\s+/g,' ').trim().toLowerCase())}
+function patternMatch(tags,pattern){
+ const hay=tags, needle=pattern.tags||[];
+ if(!needle.length)return -1;
+ outer:for(let i=0;i<=hay.length-needle.length;i++){for(let j=0;j<needle.length;j++)if(hay[i+j]!==needle[j])continue outer;return i}
+ return -1;
+}
+function detectAttire(raw){
+ const tags=normalizedTags(raw);
+ const matches=learnedAttirePatterns.map(p=>({p,index:patternMatch(tags,p)})).filter(x=>x.index>=0);
+ return matches.sort((a,b)=>b.p.tags.length-a.p.tags.length)[0]||null;
+}
+function importPage(){
+ return `<div class="page-kicker">TOOLS / IMPORT</div><h1 class="page-title">Import & Identify</h1><p class="page-desc">Import an image, inspect its original prompt, and teach Studio where its Attire section begins and ends. Original prompt text is preserved.</p>
+ <div class="import-shell"><div>
+ <div class="import-card"><h3>01 / Choose image</h3><p>Select an image. PNG text metadata is checked for a prompt when available. If the image has no readable prompt metadata, paste or enter the original prompt below.</p>
+ <input id="attire-image-file" class="import-input" type="file" accept="image/*"><div id="import-file-label" class="boundary-help">No image selected.</div><img id="import-image-preview" class="import-preview" hidden alt="Selected import preview">
+ </div>
+ <div class="import-card"><h3>02 / Original prompt</h3><p>This is the source text. Studio uses a temporary parsed copy for recognition; it never edits this original.</p>
+ <textarea id="import-original-prompt" class="import-input" rows="4" placeholder="Paste the original comma-separated prompt here...">${esc(pendingOriginalPrompt)}</textarea>
+ <div class="inline-actions"><button class="btn" data-action="analyze-import">Analyze prompt</button><button class="btn ghost" data-action="clear-import">Clear</button></div><div id="recognition-result"></div>
+ </div>
+ <div class="import-card" id="boundary-card" hidden><h3>03 / Identify Attire boundaries</h3><p>Click the first tag that belongs to Attire, then click the last tag. Studio highlights the complete range.</p>
+ <div class="tag-select" id="tag-select"></div><div class="boundary-help" id="boundary-instruction">Select the first Attire tag.</div>
+ <div class="split-preview"><div class="split-box"><label>CHARACTER INFORMATION</label><div id="character-split">—</div></div><div class="split-box"><label>ATTIRE RANGE</label><div id="attire-split">—</div></div></div>
+ <div class="inline-actions"><button class="btn primary" data-action="confirm-attire-learning">Confirm & Learn Pattern</button><button class="btn" data-action="reset-boundaries">Change boundaries</button></div>
+ </div></div>
+ <aside><div class="import-card"><h3>LEARNED ATTIRE PATTERNS</h3><p>Once confirmed, Studio reuses these ordered tag patterns when later imports contain the same attire structure.</p><div class="pattern-list" id="learned-pattern-list">${learnedAttirePatterns.length?learnedAttirePatterns.map(p=>`<div class="pattern-item"><b>${esc(p.name)}</b><small>${esc(p.tags.join(' , '))}</small></div>`).join(''):'<div class="empty-state">No learned patterns yet.</div>'}</div></div>
+ <div class="import-card"><h3>RECOGNITION RULES</h3><p>Tag order is preserved. Extra spaces, duplicate commas and comma spacing are ignored for comparison. Meaningful tag differences are not ignored. Original prompt text remains unchanged.</p></div>
+ <div class="import-card"><h3>IMPORTED IN THIS SESSION</h3><p id="imported-count">${importedAssetRecords.length} assets recorded locally.</p><p>Image files and learned patterns are stored in this browser preview. This is not connected to a production asset database or AI prompt extractor.</p></div></aside></div>`;
+}
+function renderTagBoundary(){
+ const box=$('#tag-select');if(!box)return;
+ box.innerHTML=tagTokens.map((t,i)=>{const inside=startBoundary!==null&&endBoundary!==null&&i>=Math.min(startBoundary,endBoundary)&&i<=Math.max(startBoundary,endBoundary);const cls=[i===startBoundary?'start':'',i===endBoundary?'end':'',inside?'in-range':''].filter(Boolean).join(' ');return `<button class="tag-chip ${cls}" data-tag-index="${i}">${esc(t)}</button>`}).join('');
+ let char=[],att=[];
+ if(startBoundary!==null&&endBoundary!==null){const lo=Math.min(startBoundary,endBoundary),hi=Math.max(startBoundary,endBoundary);att=tagTokens.slice(lo,hi+1);char=tagTokens.filter((_,i)=>i<lo||i>hi)}
+ $('#character-split').textContent=char.join(', ')||'—';
+ $('#attire-split').textContent=att.join(', ')||'Select both boundaries';
+ $('#boundary-instruction').textContent=startBoundary===null?'Select the first Attire tag.':endBoundary===null?'Now select the last Attire tag.':'Range selected. Review the separation before confirming.';
+}
+async function readPngPrompt(file){
+ try{
+  const buf=await file.arrayBuffer(),dv=new DataView(buf);if(dv.getUint32(0)!==0x89504e47)return '';
+  let off=8;
+  while(off+12<dv.byteLength){const len=dv.getUint32(off);const type=String.fromCharCode(...new Uint8Array(buf,off+4,4));if(off+12+len>dv.byteLength)break;
+   if(type==='tEXt'||type==='iTXt'){const bytes=new Uint8Array(buf,off+8,len);const txt=new TextDecoder().decode(bytes);const low=txt.toLowerCase();if(low.includes('prompt')){const idx=txt.indexOf('\\0');let value=idx>=0?txt.slice(idx+1):txt;const parts=value.split('\\0');return parts[parts.length-1].trim()}}
+   off+=12+len;if(type==='IEND')break;
+  }
+ }catch(e){}return '';
+}
+function analyzeImport(){
+ const raw=$('#import-original-prompt')?.value||'';pendingOriginalPrompt=raw;tagTokens=splitPromptTags(raw);startBoundary=null;endBoundary=null;
+ if(!tagTokens.length){alert('Add the original prompt before analyzing it.');return}
+ $('#boundary-card').hidden=false;
+ const match=detectAttire(raw),result=$('#recognition-result');
+ if(match){const first=match.index,last=first+match.p.tags.length-1;startBoundary=first;endBoundary=last;result.innerHTML=`<div class="recognition">Likely match: <b>${esc(match.p.name)}</b>. Studio found the learned ordered pattern. Review the highlighted range and confirm it, or change the boundaries.</div>`}
+ else{result.innerHTML='<div class="recognition">No learned pattern matched. Select the first and last Attire tags to teach Studio this structure.</div>'}
+ renderTagBoundary();
+}
+function confirmAttireLearning(){
+ if(startBoundary===null||endBoundary===null){alert('Select both the first and last Attire tags.');return}
+ const lo=Math.min(startBoundary,endBoundary),hi=Math.max(startBoundary,endBoundary),attire=tagTokens.slice(lo,hi+1),character=tagTokens.filter((_,i)=>i<lo||i>hi);
+ if(!attire.length){alert('The selected Attire range is empty.');return}
+ const raw=$('#import-original-prompt').value;
+ const existing=learnedAttirePatterns.find(p=>JSON.stringify(p.tags)===JSON.stringify(normalizedTags(attire.join(', '))));
+ if(!existing){const name=prompt('Name this learned Attire pattern:',attire.slice(0,2).join(' ').replace(/_/g,' '));if(name===null)return;learnedAttirePatterns.push({id:'attire-pattern-'+Date.now(),name:name.trim()||'Learned Attire',tags:normalizedTags(attire.join(', ')),example:raw,createdAt:new Date().toISOString()})}
+ importedAssetRecords.push({id:'asset-'+Date.now(),fileName:pendingImportFile?.name||'Prompt-only import',originalPrompt:raw,characterTags:character,attireTags:attire,patternId:existing?.id||learnedAttirePatterns.at(-1)?.id||null,createdAt:new Date().toISOString()});
+ persist();alert('Attire boundaries saved. Studio has learned this ordered pattern for future imports.');navigate('import');
+}
+function libraryPage(route){if(route==='characters')return characterPicker();if(route==='presets')return presetPicker();if(route==='import')return importPage();const name=routeNames[route];return `<div class="page-kicker">LIBRARY / ${name.toUpperCase()}</div><h1 class="page-title">${name}</h1><p class="page-desc">${name==='assets'?'Browse, inspect, and organize your creative resources.':'Access this library area.'}</p><div class="workspace-card"><h3>${name} workspace</h3><p>This destination is retained from the B1 workspace shell. Character and Full Preset source workflows are available through the Composer pickers. Other library categories remain demo destinations in this standalone preview.</p><div class="inline-actions"><button class="btn" data-go="assets">Open Asset Manager</button><button class="btn primary" data-go="composer">Return to Composer</button></div></div>`}
+function navigate(route){if(!routeNames[route])return;if(activeRoute==='composer'&&$('#block-quality')){draftBlocks=blocksFromUI()}activeRoute=route;$$('[data-route]').forEach(b=>b.classList.toggle('active',b.dataset.route===route));const isAssets=route==='assets';assetWorkspace.hidden=!isAssets;assetToolbar.style.display=isAssets?'flex':'none';routeWorkspace.hidden=isAssets;routeWorkspace.innerHTML=isAssets?'':(route==='composer'?composerPage():route==='multi'?multiPage():libraryPage(route));$('#route-crumb').innerHTML=`/　${['composer','multi'].includes(route)?'Workspace':'Library'}　/　<b>${routeNames[route]}</b>`;$('#status-left').textContent='● LOCAL WORKSPACE　　'+routeNames[route].toUpperCase();$('#status-right').textContent=storageAvailable?'READY　·　LOCAL STORAGE':'LOCAL STORAGE UNAVAILABLE';window.scrollTo(0,0)}
+function saveComposition(){draftBlocks=blocksFromUI();const blocks={...draftBlocks};if(!blocks.character.trim()){alert('Choose a character and attire before saving a composition.');return}
+ let existing=activeCompositionId?compositions.find(c=>c.id===activeCompositionId):null;
+ const duplicate=compositions.find(c=>c.blocks.character===blocks.character&&c.id!==activeCompositionId);
+ if(duplicate){alert(`Exact Character + Attire match already exists in Composition ${duplicate.number}. Edit that composition or change the exact text.`);return}
+ if(existing){Object.assign(existing,{characterId:selectedCharacter?.id||null,attire:selectedAttire,presetId:selectedPreset?.id||null,presetName:selectedPreset?.name||'',blocks,updatedAt:new Date().toISOString()})}
+ else{const c={id:'c'+nextComposition,number:nextComposition++,characterId:selectedCharacter?.id||null,attire:selectedAttire,presetId:selectedPreset?.id||null,presetName:selectedPreset?.name||'',blocks,createdAt:new Date().toISOString()};compositions.push(c);activeCompositionId=c.id}
+ persist();navigate('multi')}
+function exportBackup(){persist();const data={app:'Neon Atelier Studio',version:2,learnedAttirePatterns,importedAssetRecords,exportedAt:new Date().toISOString(),compositions,draft:captureDraft(),nextComposition};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='neon-atelier-studio-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(data.app!=='Neon Atelier Studio'||![1,2].includes(data.version)||!Array.isArray(data.compositions))throw Error('Unsupported backup file');if(!confirm('Restore this backup? It will replace the current local compositions and draft.'))return;compositions=data.compositions;learnedAttirePatterns=Array.isArray(data.learnedAttirePatterns)?data.learnedAttirePatterns:learnedAttirePatterns;importedAssetRecords=Array.isArray(data.importedAssetRecords)?data.importedAssetRecords:importedAssetRecords;nextComposition=Number(data.nextComposition)||compositions.length+1;const d=data.draft||{};selectedCharacter=charById(d.characterId);selectedAttire=d.attire||'';selectedPreset=presetById(d.presetId);setBlocks(d.blocks);activeCompositionId=d.activeCompositionId||null;persist();navigate('composer');alert('Backup restored.')}catch(err){alert('Could not restore backup: '+err.message)}};reader.readAsText(file)}
+restore();
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-route]');if(nav){navigate(nav.dataset.route);return}
+ const go=e.target.closest('[data-go]');if(go){navigate(go.dataset.go);return}
+ const ch=e.target.closest('[data-character]');if(ch){selectedCharacter=charById(ch.dataset.character);selectedAttire='';draftBlocks.character='';const box=$('#attire-picker');if(box)box.innerHTML=attirePickerHTML();$$('[data-character]').forEach(x=>x.classList.toggle('chosen',x===ch));persist();return}
+ const at=e.target.closest('[data-attire]');if(at){selectedAttire=at.dataset.attire;draftBlocks.character=characterText();const box=$('#attire-picker');if(box)box.innerHTML=attirePickerHTML();persist();return}
+ const pr=e.target.closest('[data-preset]');if(pr){selectedPreset=presetById(pr.dataset.preset);draftBlocks.quality=selectedPreset.quality;draftBlocks.bpe=selectedPreset.bpe;draftBlocks.background=selectedPreset.bg;persist();navigate('composer');return}
+ const edit=e.target.closest('[data-edit-composition]');if(edit){const c=compositions.find(x=>x.id===edit.dataset.editComposition);if(!c)return;activeCompositionId=c.id;selectedCharacter=charById(c.characterId);selectedAttire=c.attire||'';selectedPreset=presetById(c.presetId);setBlocks(c.blocks);persist();navigate('composer');return}
+ const cp=e.target.closest('[data-copy-composition]');if(cp){const c=compositions.find(x=>x.id===cp.dataset.copyComposition);if(c)navigator.clipboard?.writeText(combinedPrompt(c.blocks)).then(()=>alert('Prompt copied.')).catch(()=>alert('Clipboard access was blocked.'));return}
+ const del=e.target.closest('[data-delete-composition]');if(del){const c=compositions.find(x=>x.id===del.dataset.deleteComposition);if(c&&confirm(`Delete Composition ${c.number}? This cannot be undone.`)){compositions=compositions.filter(x=>x.id!==c.id);if(activeCompositionId===c.id)activeCompositionId=null;persist();navigate('multi')}return}
+ const a=e.target.closest('[data-action]');if(!a)return;
+ switch(a.dataset.action){
+ case 'open-characters':navigate('characters');break;
+ case 'open-presets':navigate('presets');break;
+ case 'confirm-character':if(selectedCharacter&&selectedAttire){draftBlocks.character=characterText();persist();navigate('composer')}break;
+ case 'clear-character':if(confirm('Clear the character and attire source?')){selectedCharacter=null;selectedAttire='';draftBlocks.character='';activeCompositionId=null;persist();navigate('composer')}break;
+ case 'clear-preset':selectedPreset=null;draftBlocks.quality='';draftBlocks.bpe='';draftBlocks.background='';persist();navigate('composer');break;
+ case 'save-draft':draftBlocks=blocksFromUI();persist();break;
+ case 'save-composition':saveComposition();break;
+ case 'copy-prompt':{const value=combinedPrompt();navigator.clipboard?.writeText(value).then(()=>{a.textContent='Copied';setTimeout(()=>a.textContent='Copy Combined Prompt',1200)}).catch(()=>alert('Clipboard access was blocked. Select and copy the preview text instead.'));break}
+ case 'reset-draft':if(confirm('Reset the current draft and clear all four prompt blocks?')){selectedCharacter=null;selectedAttire='';selectedPreset=null;activeCompositionId=null;setBlocks(defaultBlocks());persist();navigate('composer')}break;
+ case 'new-composition':if(confirm('Start a new blank composition? Any unsaved changes in the current draft will be replaced.')){draftBlocks=defaultBlocks();selectedCharacter=null;selectedAttire='';selectedPreset=null;activeCompositionId=null;persist();navigate('composer')}break;
+ case 'add-current':saveComposition();break;
+ case 'export-backup':exportBackup();break;
+ case 'import-backup':$('#backup-file')?.click();break;
+ }
+});
+function defaultBlocks(){return {quality:'',character:'',bpe:'',background:''}}
+document.addEventListener('input',e=>{if(e.target.matches('.prompt-block textarea')){draftBlocks=blocksFromUI();const preview=$('#combined-preview');if(preview)preview.textContent=combinedPrompt()||'Your combined prompt will appear here.';updateSaveStatus('UNSAVED CHANGES');clearTimeout(window.__studioSaveTimer);window.__studioSaveTimer=setTimeout(()=>persist(),350)}});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='backup-file'&&e.target.files?.[0])importBackup(e.target.files[0]);
+ if(e.target.id==='attire-image-file'&&e.target.files?.[0]){
+  pendingImportFile=e.target.files[0];const f=pendingImportFile;
+  const label=$('#import-file-label');if(label)label.textContent=f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';
+  const img=$('#import-image-preview');if(img){img.src=URL.createObjectURL(f);img.hidden=false}
+  const extracted=await readPngPrompt(f);if(extracted&&$('#import-original-prompt')&&!$('#import-original-prompt').value){$('#import-original-prompt').value=extracted;pendingOriginalPrompt=extracted;const result=$('#recognition-result');if(result)result.textContent='Prompt metadata found in PNG.'}
+ }
+});
+const viewButtons=$$('[data-view]');viewButtons.forEach(b=>b.addEventListener('click',()=>{viewButtons.forEach(x=>x.classList.remove('on'));b.classList.add('on');['grid','list','details'].forEach(v=>{const el=$('#'+v);if(el)el.style.display=v===b.dataset.view?(v==='grid'?'grid':'block'):'none'})}));
+$$('.file').forEach(f=>f.addEventListener('click',()=>{$$('.file').forEach(x=>x.classList.remove('selected'));f.classList.add('selected');$('#inspect-name').textContent=f.dataset.name;$('#inspect-category').textContent=f.dataset.category;$('#inspect-preset').textContent=f.dataset.preset}));
+navigate('composer');
+</script></body></html>

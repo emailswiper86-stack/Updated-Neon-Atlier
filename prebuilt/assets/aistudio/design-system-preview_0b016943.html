@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-na-theme="foundry">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171A1C">
+  <title>Neon Atelier PRO — Design System Preview</title>
+  <link rel="stylesheet" href="./css/design-system.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; color: #EDF0EE; background: #101214; font-family: var(--na-font-ui); }
+    .preview-shell { max-width: 1480px; margin: 0 auto; }
+    .preview-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin: 0 0 24px; }
+    .preview-head h1 { margin:0; font:700 clamp(28px,4vw,44px)/1.1 var(--na-font-display); letter-spacing:-.04em; }
+    .preview-head p { margin:8px 0 0; color:#A2ADAD; }
+    .preview-brand { display:flex; align-items:center; gap:12px; color:#F4ECE8; font-weight:700; letter-spacing:.08em; }
+    .preview-brand-mark { width:30px; height:30px; border:2px solid #D47791; border-radius:10px 10px 10px 3px; transform:rotate(-8deg); box-shadow: inset 0 0 0 5px rgba(212,119,145,.12); }
+    .theme-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .theme-preview { padding:22px; border-radius:22px; background:var(--na-color-canvas); border:1px solid var(--na-color-border-default); box-shadow:var(--na-shadow-2); min-width:0; }
+    .theme-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .theme-title h2 { margin:0; font:700 24px/1.1 var(--na-font-display); }
+    .theme-title span { color:var(--na-color-content-secondary); font-size:12px; }
+    .swatches { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:20px; }
+    .swatch { min-width:0; }
+    .swatch-color { height:46px; border-radius:10px; border:1px solid var(--na-color-border-default); }
+    .swatch small { display:block; margin-top:6px; color:var(--na-color-content-secondary); font:10px/1.3 var(--na-font-mono); overflow-wrap:anywhere; }
+    .demo-surface { padding:16px; margin-top:12px; }
+    .demo-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+    .demo-label { display:block; color:var(--na-color-content-tertiary); font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; margin-bottom:8px; }
+    .demo-field { max-width:340px; }
+    .demo-field label { display:block; margin-bottom:6px; color:var(--na-color-content-secondary); font-size:12px; }
+    .demo-copy { color:var(--na-color-content-secondary); font-size:13px; }
+    .demo-heading { color:var(--na-color-content-primary); font:600 23px/1.2 var(--na-font-display); margin:0 0 7px; }
+    .demo-meta { color:var(--na-color-content-secondary); font:11px var(--na-font-mono); }
+    .status-row { display:flex; gap:7px; flex-wrap:wrap; }
+    .section-gap { margin-top:20px; }
+    .preview-foot { margin:22px 0 0; color:#879092; font-size:12px; text-align:center; }
+    @media(max-width:900px) { body { padding:16px; } .theme-grid { grid-template-columns:1fr; } .preview-head { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <header class="preview-head">
+      <div>
+        <div class="preview-brand"><span class="preview-brand-mark" aria-hidden="true"></span> NEON ATELIER <span style="color:#D47791">PRO</span></div>
+        <h1 style="margin-top:18px">Design system</h1>
+        <p>Two visual environments. One consistent design language.</p>
+      </div>
+      <a class="na-button na-button--quiet" href="./index.html">Return to application</a>
+    </header>
+
+    <div class="theme-grid">
+      <section class="theme-preview na-ui" data-na-theme="velvet" aria-labelledby="velvet-title">
+        <div class="theme-title"><h2 id="velvet-title">Velvet</h2><span>Browse · Immerse · Enjoy</span></div>
+        <div class="swatches" aria-label="Velvet palette">
+          <div class="swatch"><div class="swatch-color" style="background:#171116"></div><small>Canvas<br>#171116</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#241820"></div><small>Surface<br>#241820</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#32232D"></div><small>Raised<br>#32232D</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#D47791"></div><small>Rose<br>#D47791</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#D5B78C"></div><small>Champagne<br>#D5B78C</small></div>
+        </div>
+        <div class="demo-label">Surface & typography</div>
+        <div class="na-surface demo-surface">
+          <h3 class="demo-heading">A little more room for the artwork.</h3>
+          <div class="demo-copy">Browse is atmospheric and quiet. The artwork supplies the color; the interface provides a warm frame.</div>
+          <div class="demo-meta" style="margin-top:10px">CHARACTER / COLLECTION / LEVEL 08</div>
+        </div>
+        <div class="section-gap"><span class="demo-label">Actions</span><div class="demo-row"><button class="na-button na-button--primary">Open collection</button><button class="na-button">Secondary</button><button class="na-icon-button" aria-label="Favorite">♡</button></div></div>
+        <div class="section-gap demo-field"><label for="velvet-search">Search artwork</label><input class="na-field" id="velvet-search" placeholder="Character, franchise, tag…"></div>
+        <div class="section-gap"><span class="demo-label">Metadata & state</span><div class="demo-row"><span class="na-chip na-chip--accent">LEVEL 08</span><span class="na-chip">POSE MATCH</span><span class="na-chip na-chip--success">SAVED</span><span class="na-chip na-chip--warning">REVIEW</span><span class="na-chip na-chip--danger">ERROR</span></div></div>
+      </section>
+
+      <section class="theme-preview na-ui" data-na-theme="foundry" aria-labelledby="foundry-title">
+        <div class="theme-title"><h2 id="foundry-title">Foundry</h2><span>Studio · Generate · Organize</span></div>
+        <div class="swatches" aria-label="Foundry palette">
+          <div class="swatch"><div class="swatch-color" style="background:#171A1C"></div><small>Canvas<br>#171A1C</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#22282B"></div><small>Surface<br>#22282B</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#2D3539"></div><small>Raised<br>#2D3539</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E58A42"></div><small>Orange<br>#E58A42</small></div>
+          <div class="swatch"><div class="swatch-color" style="background:#D5B89A"></div><small>Oxide tint<br>#D5B89A</small></div>
+        </div>
+        <div class="demo-label">Surface & typography</div>
+        <div class="na-surface demo-surface">
+          <h3 class="demo-heading">A capable space to make things.</h3>
+          <div class="demo-copy">Studio is structured and precise. Orange highlights primary actions and active work—not every control.</div>
+          <div class="demo-meta" style="margin-top:10px">COMPOSER / CHARACTER / PRESET</div>
+        </div>
+        <div class="section-gap"><span class="demo-label">Actions</span><div class="demo-row"><button class="na-button na-button--primary">Generate</button><button class="na-button">Save preset</button><button class="na-icon-button" aria-label="More options">···</button></div></div>
+        <div class="section-gap demo-field"><label for="foundry-prompt">Prompt component</label><input class="na-field" id="foundry-prompt" placeholder="Enter prompt component…"></div>
+        <div class="section-gap"><span class="demo-label">Metadata & state</span><div class="demo-row"><span class="na-chip na-chip--accent">ACTIVE</span><span class="na-chip">LEVEL 12</span><span class="na-chip na-chip--success">SAVED</span><span class="na-chip na-chip--warning">UNSYNCED</span><span class="na-chip na-chip--danger">FAILED</span></div></div>
+      </section>
+    </div>
+    <p class="preview-foot">Design foundation preview only · Does not modify your library, prompts, assets, or application preferences.</p>
+  </main>
+</body>
+</html>

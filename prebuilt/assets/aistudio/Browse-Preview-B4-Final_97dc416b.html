@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Atelier — Browse / Velvet · B4 Final</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#160e13;--panel:#21151d;--panel2:#2a1b25;--line:#49303d;--text:#f4e9e7;--muted:#b69da7;--rose:#d58b9c;--champ:#e6c9a0;--wine:#74384e;--ease:cubic-bezier(.22,.72,.22,1)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#482435 0,transparent 36%),var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:224px 1fr;min-height:100vh}aside{padding:26px 18px;border-right:1px solid var(--line);background:#190f15;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px}.brandmark{width:34px;height:34px;border:1px solid var(--rose);border-radius:11px;display:grid;place-items:center;color:var(--champ);font-size:20px}.brand b{letter-spacing:.15em;font-size:12px}.brand small{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:.2em;margin-top:4px}.mode{display:flex;background:#2a1a24;border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 4px 32px}.mode button{border:0;background:none;color:var(--muted);padding:9px;flex:1;border-radius:8px;font-size:12px}.mode .on{background:#754052;color:white}.label{font:10px 'DM Mono';letter-spacing:.16em;color:#9b7e8b;padding:0 11px;margin:24px 0 10px}.nav a{display:flex;gap:12px;align-items:center;padding:11px;border-radius:9px;color:#c7b1ba;text-decoration:none;margin:3px 0}.nav a.active{background:#392330;color:#ffe8e7;border:1px solid #684051}.nav .ico{width:18px;color:var(--rose);text-align:center}.side-note{position:absolute;bottom:24px;left:28px;right:24px;color:#8f7580;font:10px 'DM Mono';line-height:1.7}main{min-width:0}header{height:76px;border-bottom:1px solid #392631;display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw}.crumb{font:10px 'DM Mono';letter-spacing:.14em;color:#a98d99}.crumb span{color:var(--champ)}.search{width:min(330px,34vw);border:1px solid var(--line);background:#21151d;border-radius:30px;padding:10px 15px;color:white;outline:none}.search:focus,.selector-search:focus{border-color:var(--rose);box-shadow:0 0 0 3px #d58b9c20}.profile{color:var(--champ);font:11px 'DM Mono'}.content{max-width:1500px;margin:auto;padding:38px 4.5vw 70px}.eyebrow{color:var(--champ);font:10px 'DM Mono';letter-spacing:.2em}h1{font:500 clamp(36px,4.3vw,62px) 'Playfair Display',serif;line-height:1.05;margin:13px 0}h1 em{color:var(--rose)}.intro{color:var(--muted);font-size:14px;margin:0 0 30px}.btn{border:1px solid #795062;color:#f5e8e8;background:#392330;border-radius:9px;padding:11px 15px;transition:background .2s,border-color .2s,transform .2s}.btn:hover{background:#4b2b3b;border-color:#b8758b;transform:translateY(-1px)}.btn.primary{background:#a85e75;border-color:#c27d91;color:white}.btn.ghost{background:transparent;border-color:#62404e;color:#d9bdc7}.btn.small{padding:8px 11px;font-size:11px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:35px 0 17px}h3{font:500 27px 'Playfair Display';margin:0}.muted{color:var(--muted);font-size:12px;margin-top:5px}
+/* FEATURED CHARACTER SHOWCASE */
+.showcase-wrap{margin:34px 0 50px}.showcase-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.showcase-top .eyebrow{display:flex;align-items:center;gap:10px}.live-dot{width:6px;height:6px;background:#d58b9c;border-radius:50%;box-shadow:0 0 12px #d58b9c}.showcase{--accent:#c77b8f;position:relative;min-height:520px;border:1px solid #694253;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 72% 44%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 44%),linear-gradient(115deg,#21121b 0%,#2d1925 52%,#24151f 100%);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);isolation:isolate;transition:background .55s var(--ease),border-color .55s var(--ease)}.showcase:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#170e14 0%,#170e14d9 34%,transparent 72%),url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 99L99 0' stroke='%23ffffff' stroke-opacity='.035'/%3E%3C/svg%3E");opacity:.85;z-index:-1}.showcase-copy{padding:54px 0 48px 52px;align-self:center;position:relative;z-index:2}.showcase-kicker{font:10px 'DM Mono';letter-spacing:.2em;color:var(--champ);text-transform:uppercase}.showcase h2{font:500 clamp(42px,5vw,68px)/1 'Playfair Display',serif;margin:17px 0 8px;letter-spacing:-.025em}.showcase-franchise{color:#d6aebb;font:11px 'DM Mono';letter-spacing:.13em;text-transform:uppercase}.showcase-desc{max-width:340px;color:#c9b1bb;line-height:1.8;margin:22px 0 25px;font-size:13px}.showcase-actions{display:flex;gap:9px;flex-wrap:wrap}.showcase-foot{margin-top:45px;display:flex;align-items:center;gap:14px;color:#987d89;font:9px 'DM Mono';letter-spacing:.12em}.showcase-foot:before{content:'';width:38px;height:1px;background:#8f5b70}.showcase-art-stage{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;padding:24px 28px 24px 0}.art-main{width:min(100%,410px);height:455px;position:relative;border-radius:15px;overflow:hidden;box-shadow:0 28px 75px #09050b99;border:1px solid #eac4c033;cursor:zoom-in;transition:opacity .32s var(--ease),transform .55s var(--ease),filter .4s}.art-main img{width:100%;height:100%;display:block;object-fit:contain;background:#170e14}.art-main:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#170c17a8);pointer-events:none}.main-caption{position:absolute;z-index:1;bottom:17px;left:19px;right:19px;display:flex;justify-content:space-between;align-items:end;font:10px 'DM Mono';letter-spacing:.12em;color:#fff}.main-caption small{color:#f2d8d4;opacity:.8}.side-rail{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:3}.side-thumb{width:76px;height:91px;border-radius:9px;border:1px solid #d9b2bd55;padding:0;background:#281824;overflow:hidden;opacity:.76;transition:transform .25s,border-color .25s,opacity .25s,box-shadow .25s}.side-thumb:hover{transform:translateX(-5px);opacity:1;border-color:#e9c6a6}.side-thumb.selected{border:2px solid var(--champ);opacity:1;box-shadow:0 0 0 3px #e6c9a022}.side-thumb img{width:100%;height:100%;object-fit:contain;background:#170e14;display:block}.side-thumb span{position:absolute;left:-9999px}.showcase-index{position:absolute;right:35px;bottom:22px;color:#d8b8c1;font:9px 'DM Mono';letter-spacing:.14em}.showcase.is-transitioning .showcase-copy{animation:copyOut .22s var(--ease) both}.showcase.is-transitioning .art-main{opacity:.12;transform:translateX(22px) scale(.985);filter:blur(3px)}.showcase.is-entering .showcase-copy{animation:copyIn .48s .1s var(--ease) both}.showcase.is-entering .art-main{animation:artIn .52s .04s var(--ease) both}.showcase.is-entering .side-thumb{animation:thumbIn .42s var(--ease) both}.showcase.is-entering .side-thumb:nth-child(2){animation-delay:.05s}.showcase.is-entering .side-thumb:nth-child(3){animation-delay:.10s}.showcase.is-entering .side-thumb:nth-child(4){animation-delay:.15s}@keyframes copyOut{to{opacity:0;transform:translateY(-8px)}}@keyframes copyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes artIn{from{opacity:0;transform:translateX(-18px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}@keyframes thumbIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* selector */
+.modal-backdrop{position:fixed;inset:0;z-index:20;background:#080509c9;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:24px}.modal-backdrop.open{display:flex;animation:veilIn .2s ease both}@keyframes veilIn{from{opacity:0}to{opacity:1}}.selector{width:min(880px,100%);max-height:min(760px,92vh);overflow:hidden;background:linear-gradient(145deg,#281923,#1c1219);border:1px solid #795062;border-radius:18px;box-shadow:0 35px 100px #000a;display:flex;flex-direction:column}.selector-head{padding:27px 30px 20px;border-bottom:1px solid #49303d;display:flex;justify-content:space-between;align-items:start}.selector-head h2{font:500 31px 'Playfair Display';margin:7px 0 0}.selector-close{border:1px solid #62404e;background:#2a1a24;color:#e9d6dc;border-radius:50%;width:36px;height:36px;font-size:20px}.selector-tools{padding:18px 30px;display:flex;gap:12px;align-items:center}.selector-search{flex:1;min-width:0;background:#170f15;border:1px solid #553746;color:white;border-radius:9px;padding:13px 15px;outline:none}.result-count{color:#a88d99;font:10px 'DM Mono';white-space:nowrap}.character-results{padding:0 30px 30px;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.character-card{padding:0;text-align:left;color:var(--text);background:#261923;border:1px solid #4b3340;border-radius:12px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}.character-card:hover,.character-card:focus-visible{transform:translateY(-4px);border-color:#c27d91;box-shadow:0 12px 28px #09050b80;outline:none}.character-card.current{border-color:#d8a3ad;box-shadow:inset 0 0 0 1px #d8a3ad55}.character-card img{width:100%;height:168px;display:block;object-fit:cover;background:#382330}.character-card-copy{padding:13px 14px 15px}.character-card-copy b{font:18px 'Playfair Display';display:block}.character-card-copy small{display:block;color:#b99eaa;font:9px 'DM Mono';letter-spacing:.11em;margin-top:6px;text-transform:uppercase}.character-card-copy em{display:block;color:#987d89;font-size:10px;font-style:normal;margin-top:9px}.no-results{grid-column:1/-1;text-align:center;padding:45px;color:#b99eaa}.selector-hint{padding:0 30px 22px;color:#947985;font-size:10px}
+/* existing sections */
+.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.collection{height:110px;border:1px solid var(--line);border-radius:12px;padding:17px;background:linear-gradient(120deg,#3b202f,#241722);display:flex;flex-direction:column;justify-content:end}.collection b{font:19px 'Playfair Display'}.collection small{color:var(--muted);margin-top:4px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.chip{background:#241720;border:1px solid #503644;color:#c7adb7;border-radius:24px;padding:8px 14px;font-size:11px}.chip.active{background:#71394f;border-color:#b36c82;color:#fff}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}.art-card{min-width:0;cursor:pointer;outline:none}.art-image{height:245px;border-radius:13px;position:relative;overflow:hidden;border:1px solid #684353;transition:.25s;display:grid;place-items:center}.art-card:hover .art-image,.art-card:focus .art-image{transform:translateY(-4px);border-color:#d18a9e;box-shadow:0 14px 32px #08050988}.art-image:before{content:'';position:absolute;width:55%;height:130%;border:1px solid #f8d5d0;transform:rotate(35deg);border-radius:48%;opacity:.25}.art-image:after{content:'';position:absolute;width:38%;height:80%;border:1px solid #f9d6d1;transform:rotate(-28deg);border-radius:50%;opacity:.35}.art-glyph{font:110px 'Playfair Display';color:#fff0e9;text-shadow:0 8px 30px #160b16;z-index:1;opacity:.82}.art-index{position:absolute;top:13px;left:14px;font:10px 'DM Mono';color:#fff9}.quick,.heart{position:absolute;z-index:2;opacity:0;transition:.2s;border:1px solid #ffffff66;background:#20131dcc;color:white;border-radius:20px;padding:8px 12px}.quick{bottom:13px;left:13px}.heart{top:12px;right:12px;font-size:18px;padding:4px 10px}.art-card:hover .quick,.art-card:hover .heart,.art-card:focus-within .quick,.art-card:focus-within .heart{opacity:1}.art-meta{display:flex;justify-content:space-between;align-items:center;padding:11px 3px}.art-meta b{font-weight:600}.art-meta small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.viewer{position:fixed;inset:0;background:#080509ed;z-index:30;display:none;place-items:center;padding:5vw}.viewer.open{display:grid}.viewer-box{width:min(1000px,95vw);display:grid;grid-template-columns:1.5fr .8fr;background:#21151d;border:1px solid #795062;border-radius:16px;overflow:hidden}.viewer-art{min-height:480px;display:grid;place-items:center;background:linear-gradient(145deg,#351522,#a34c68 48%,#e0a6a0)}.viewer-art{position:relative;overflow:hidden}.viewer-art img{width:100%;height:100%;min-height:480px;object-fit:contain;transition:opacity .22s var(--ease),transform .32s var(--ease),filter .22s}.viewer-art.is-changing img{opacity:.18;transform:scale(.985);filter:blur(3px)}.viewer-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:58px;border:1px solid #f3dfe055;border-radius:12px;background:#1b101bbd;color:#fff4f1;font-size:30px;line-height:1;display:grid;place-items:center;opacity:0;pointer-events:none;backdrop-filter:blur(8px);transition:opacity .2s,background .2s,border-color .2s,transform .2s;box-shadow:0 8px 24px #09040b55}.viewer-nav.prev{left:16px}.viewer-nav.next{right:16px}.viewer-art:hover .viewer-nav,.viewer-art:focus-within .viewer-nav,.viewer-nav:focus-visible,.viewer-nav:focus{opacity:1;pointer-events:auto}.viewer-nav:hover{opacity:1;background:#6f394fdf;border-color:#e6c9a0;transform:translateY(-50%) scale(1.04)}.viewer-nav:focus-visible{outline:2px solid var(--champ);outline-offset:3px}.viewer-info{padding:30px}.close{float:right;background:none;border:0;color:white;font-size:25px}.viewer-info p{color:var(--muted);line-height:1.7}
+/* gallery setup panel */
+.config-panel{position:fixed;right:0;top:0;bottom:0;width:min(430px,100%);z-index:25;background:#21151d;border-left:1px solid #795062;box-shadow:-25px 0 80px #0008;transform:translateX(105%);transition:transform .35s var(--ease);padding:26px;overflow:auto}.config-panel.open{transform:none}.config-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:20px}.config-head h2{font:26px 'Playfair Display';margin:7px 0}.config-row{border:1px solid #49303d;background:#281a24;border-radius:11px;padding:13px;margin:10px 0}.config-row-top{display:flex;justify-content:space-between;align-items:center}.config-row b{font-size:12px}.config-row small{display:block;color:#ad929e;font-size:10px;margin-top:5px}.config-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.config-actions button{font-size:10px;padding:7px 9px;border-radius:7px;border:1px solid #674453;background:#35222e;color:#e6d3d9}.config-actions button.active{background:#9b536c;border-color:#d08ba0;color:white}.config-note{color:#9e8490;font-size:11px;line-height:1.6;margin-top:18px}.panel-backdrop{position:fixed;inset:0;background:#08050988;z-index:24;display:none}.panel-backdrop.open{display:block}
+@media(max-width:1050px){.showcase{grid-template-columns:1fr .95fr}.showcase-copy{padding-left:32px}.art-main{height:410px}.side-thumb{width:64px;height:78px}.showcase-art-stage{padding-right:66px}}
+@media(max-width:900px){.shell{grid-template-columns:75px 1fr}aside{padding:20px 9px}.brand{padding:0 10px 28px}.brand>div:last-child,.nav .txt,.label,.mode button span,.side-note{display:none}.mode{display:block;padding:3px}.mode button{width:100%}.nav a{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.showcase{min-height:440px}.showcase-art-stage{min-height:440px}.art-main{height:360px}.showcase-copy{padding:35px 0 35px 27px}.showcase h2{font-size:45px}}
+@media(max-width:650px){.collections{grid-template-columns:1fr}.shell{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.brand{padding:0}.brand>div:last-child{display:block}.mode{display:flex;margin:0;width:150px}.mode button{width:auto}.nav{display:none}header{height:60px;padding:0 16px}.content{padding:28px 16px}.search{width:45vw}.showcase{display:flex;flex-direction:column-reverse;min-height:0}.showcase-art-stage{min-height:370px;padding:18px 70px 15px 18px}.art-main{height:340px;width:100%}.side-rail{right:9px;gap:8px}.side-thumb{width:54px;height:66px}.showcase-copy{padding:18px 24px 25px}.showcase h2{font-size:43px;margin:10px 0 6px}.showcase-desc{margin:13px 0 17px}.showcase-foot{margin-top:22px}.showcase-index{bottom:auto;top:15px;right:15px}.showcase-top{align-items:center}.character-results{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px 20px;gap:10px}.selector-head{padding:20px 18px 15px}.selector-tools{padding:14px 16px}.character-card img{height:130px}.character-card-copy{padding:10px}.character-card-copy b{font-size:16px}.selector-hint{padding:0 16px 16px}.selector{max-height:94vh}.grid{gap:12px}.art-image{height:190px}.collections{grid-template-columns:1fr}.viewer-box{grid-template-columns:1fr}.viewer-art img{min-height:270px}.viewer-art{min-height:270px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.image-picker{position:fixed;inset:0;z-index:40;background:#080509c9;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.image-picker.open{display:flex}
+.image-picker-card{width:min(760px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#281923,#1c1219);border:1px solid #795062;border-radius:16px;padding:22px;box-shadow:0 30px 90px #000a}
+.image-picker-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.image-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.image-choice{border:1px solid #4b3340;background:#261923;color:var(--text);border-radius:10px;padding:0;overflow:hidden;text-align:left}
+.image-choice:hover,.image-choice:focus-visible{border-color:#d58b9c;outline:2px solid #d58b9c44}
+.image-choice img{display:block;width:100%;height:150px;object-fit:contain;background:#170e14}
+.image-choice span{display:block;padding:10px;font-size:11px}
+.config-preset-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;color:#ad929e;font-size:10px}
+.config-preset-label select{min-width:135px;background:#1a1118;border:1px solid #674453;border-radius:7px;color:#ead9df;padding:7px 9px;font:10px 'DM Sans',sans-serif}
+.config-preset-label select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media(max-width:560px){.image-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.image-choice img{height:120px}}
+@media(prefers-reduced-motion:reduce){.showcase,.showcase *,.viewer-art img,.viewer-nav{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.art-main.is-empty{cursor:default;background:linear-gradient(145deg,#2b1a25,#1a1119);display:grid;place-items:center}
+.side-thumb:focus-visible{outline:2px solid var(--champ);outline-offset:3px;opacity:1}
+.art-main.is-empty{cursor:default}
+.art-main[aria-disabled="true"]{box-shadow:none}
+.config-row:focus-within{border-color:#805266}
+
+.art-main.is-empty:before{content:'Select a main artwork in Gallery Arrangement';position:absolute;z-index:2;max-width:210px;text-align:center;color:#c9aeb9;font:13px 'DM Sans',sans-serif;line-height:1.7}
+
+/* B2 — immersive viewer refinements */
+.viewer{overscroll-behavior:contain;touch-action:pan-y}
+.viewer.open{display:grid}
+.viewer-box{max-height:90vh;min-height:0}
+.viewer-art{min-width:0;min-height:0;height:min(76vh,760px);touch-action:pan-y}
+.viewer-art img{min-height:0;height:100%;width:100%;object-fit:contain}
+.viewer-info{overflow:auto;overscroll-behavior:contain;min-height:0}
+.viewer[aria-hidden="true"]{visibility:hidden}
+.viewer[aria-hidden="false"]{visibility:visible}
+.viewer-nav{cursor:pointer}
+.viewer-nav:focus:not(:focus-visible){outline:none}
+@media(max-width:650px){
+ .viewer{padding:12px;overflow:auto}
+ .viewer-box{width:100%;max-height:calc(100dvh - 24px);grid-template-columns:1fr}
+ .viewer-art{height:min(57dvh,520px);min-height:240px}
+ .viewer-art img{height:100%;min-height:0}
+ .viewer-info{padding:20px;max-height:35dvh}
+}
+@media(prefers-reduced-motion:reduce){.viewer-nav,.viewer-art img{transition:none!important}}
+
+/* B3 — franchise exploration */
+.collection{position:relative;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
+.collection:hover,.collection:focus-visible{transform:translateY(-3px);border-color:#b8758b;box-shadow:0 14px 30px #08050966;outline:none}
+.collection:after{content:'↗';position:absolute;right:17px;top:15px;color:var(--champ);font:15px 'DM Mono'}
+.collection .world-count{color:#e3b9c5;font:9px 'DM Mono';letter-spacing:.12em;margin-top:9px}
+.franchise-modal{position:fixed;inset:0;z-index:45;background:#080509d9;backdrop-filter:blur(13px);display:none;align-items:center;justify-content:center;padding:22px}
+.franchise-modal.open{display:flex;animation:veilIn .2s ease both}
+.franchise-dialog{width:min(940px,100%);max-height:min(820px,92vh);overflow:auto;background:linear-gradient(145deg,#281923,#1b1118);border:1px solid #795062;border-radius:18px;box-shadow:0 35px 100px #000b}
+.franchise-hero{position:relative;padding:30px 34px 27px;background:radial-gradient(ellipse at 85% 25%,#a45d7444,transparent 48%),linear-gradient(110deg,#321c29,#21141d);border-bottom:1px solid #49303d}
+.franchise-hero .eyebrow{display:flex;align-items:center;gap:9px}
+.franchise-hero h2{font:500 clamp(34px,5vw,48px) 'Playfair Display';margin:12px 0 5px}
+.franchise-hero p{max-width:570px;color:#c5aab5;line-height:1.7;margin:10px 0 0}
+.franchise-close{position:absolute;right:24px;top:22px;width:38px;height:38px;border:1px solid #765064;background:#2a1a24;color:#f2e1e6;border-radius:50%;font-size:21px}
+.franchise-body{padding:25px 30px 30px}
+.franchise-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.franchise-toolbar h3{font-size:24px}
+.franchise-toolbar small{color:#a98d99;font:10px 'DM Mono';letter-spacing:.1em}
+.franchise-characters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.franchise-character{padding:0;text-align:left;color:var(--text);background:#261923;border:1px solid #4b3340;border-radius:11px;overflow:hidden;transition:transform .2s,border-color .2s}
+.franchise-character:hover,.franchise-character:focus-visible{transform:translateY(-3px);border-color:#d58b9c;outline:2px solid #d58b9c33}
+.franchise-character img{width:100%;height:170px;display:block;object-fit:cover;background:#382330}
+.franchise-character span{display:block;padding:11px 12px 13px}
+.franchise-character b{font:17px 'Playfair Display';display:block}
+.franchise-character small{display:block;color:#ad929e;font-size:10px;margin-top:5px}
+.franchise-empty{padding:30px;text-align:center;color:#b99eaa;border:1px dashed #654353;border-radius:12px}
+@media(max-width:700px){.franchise-characters{grid-template-columns:repeat(2,minmax(0,1fr))}.franchise-character img{height:145px}.franchise-hero{padding:25px 22px}.franchise-body{padding:20px 16px}.franchise-close{right:16px;top:16px}}
+/* B2 — data-driven artwork gallery */
+.art-image{background:#170e14}
+.art-image img{width:100%;height:100%;display:block;object-fit:contain;background:#170e14}
+.art-card[hidden]{display:none}
+.art-card .art-meta{gap:10px}
+.art-card .art-meta>div{min-width:0}
+.art-card .art-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art-card .art-meta small{line-height:1.45}
+.art-card .art-index{z-index:1;background:#170e14a8;padding:5px 7px;border-radius:6px}
+.art-card .quick,.art-card .heart{z-index:3}
+.art-card:focus-visible{outline:2px solid var(--champ);outline-offset:4px;border-radius:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art-image{height:190px}}
+
+
+
+ /* B3 — search and discovery controls */
+ .filters .chip[aria-pressed="true"]{box-shadow:0 0 0 1px #d58b9c55 inset}
+ .art-card .art-level{position:absolute;right:12px;bottom:12px;z-index:2;padding:5px 8px;border:1px solid #e6c9a066;border-radius:6px;background:#170e14d9;color:#f0d8b8;font:9px 'DM Mono';letter-spacing:.1em}
+ .art-card .art-level[hidden]{display:none}
+ .gallery-empty{padding:44px 20px;text-align:center;border:1px dashed #684353;border-radius:13px;color:var(--muted);font-size:13px}
+ .gallery-empty[hidden]{display:none}
+ .search-status{color:var(--muted);font:10px 'DM Mono';margin:-8px 0 18px;min-height:12px}
+ @media(max-width:560px){.filters .chip{padding:8px 11px;font-size:10px}}
+
+/* Browse IA */
+.browse-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.browse-subnav button{border:1px solid #503644;background:#241720;color:#c7adb7;border-radius:22px;padding:9px 15px;font-size:11px}
+.browse-subnav button.active{background:#71394f;border-color:#b36c82;color:#fff}
+.browse-context{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;color:var(--muted);font:10px 'DM Mono';letter-spacing:.08em}
+.browse-context button{background:none;border:0;color:var(--champ);font:inherit;cursor:pointer}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.directory-card{padding:0;text-align:left;color:var(--text);background:#261923;border:1px solid #4b3340;border-radius:12px;overflow:hidden;cursor:pointer}
+.directory-card:hover{border-color:#c27d91;transform:translateY(-3px)}
+.directory-card img{width:100%;height:210px;display:block;object-fit:contain;background:#170e14}
+.directory-card div{padding:13px}.directory-card b{font:19px 'Playfair Display'}.directory-card small{display:block;color:var(--muted);margin-top:6px}
+.saved-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0}
+.saved-toolbar button{border:1px solid #795062;color:#f5e8e8;background:#392330;border-radius:9px;padding:10px 13px}
+.saved-empty{padding:50px 20px;text-align:center;border:1px dashed #684353;border-radius:13px;color:var(--muted)}
+.saved-empty b{display:block;font:24px 'Playfair Display';color:var(--text);margin-bottom:8px}
+.search-suggestions{position:absolute;right:4.5vw;top:63px;width:min(390px,85vw);z-index:15;background:#21151d;border:1px solid #795062;border-radius:12px;box-shadow:0 20px 50px #0009;overflow:hidden;display:none}
+.search-suggestions.open{display:block}.search-suggestions button{display:block;width:100%;text-align:left;padding:12px 15px;background:none;border:0;border-bottom:1px solid #49303d;color:var(--text)}.search-suggestions button:hover{background:#392330}.search-suggestions small{display:block;color:var(--muted);margin-top:4px}
+#saved-view[hidden],#directory-view[hidden]{display:none!important}
+@media(max-width:650px){.browse-subnav{margin-top:15px}.directory-card img{height:160px}.search-suggestions{top:54px;right:16px}}
+</style></head><body>
+<div class="shell"><aside><div class="brand"><div class="brandmark">✧</div><div><b>NEON ATELIER</b><small>THE ART OF GENERATION</small></div></div><div class="mode"><button class="on">◉ <span>Browse</span></button><button onclick="location.href='Studio-Preview.html'">▧ <span>Studio</span></button></div><div class="nav"><div class="label">BROWSE</div><a class="active" href="#explore" data-route="explore"><span class="ico">✧</span><span class="txt">Explore</span></a><div class="label">YOUR SPACE</div><a href="#saved" data-route="saved"><span class="ico">♡</span><span class="txt">Saved</span></a></div><div class="side-note">VELVET EXPERIENCE<br>ARTWORK FIRST · ALWAYS</div></aside>
+<main><header><div class="crumb"><span>VELVET</span>　/　 DISCOVER</div><input class="search" id="search" placeholder="⌕  Search artwork, characters, worlds…"><div class="profile">◉　ATELIER</div></header><div class="content" id="discover"><div class="eyebrow">A CURATED WINDOW INTO YOUR CREATIVE WORLD</div><h1>Where imagination<br>becomes <em>art.</em></h1><p class="intro">Explore the worlds, characters and moments you've brought to life.</p>
+<div class="browse-subnav" id="explore-subnav" aria-label="Explore views"><button class="active" data-explore="artwork">✧ Artwork</button><button data-explore="worlds">◈ Worlds</button><button data-explore="characters">♙ Characters</button></div>
+<div class="browse-context" id="browse-context" hidden><span id="browse-breadcrumb">EXPLORE</span><button type="button" id="browse-back">← Back to Explore</button></div>
+<section id="directory-view" hidden><div class="section-head"><div><h3 id="directory-title">Explore</h3><div class="muted" id="directory-description"></div></div><span class="eyebrow" id="directory-count"></span></div><div class="directory-grid" id="directory-grid"></div></section>
+<section id="saved-view" hidden><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Your <em>saved</em> world.</h1><p class="intro">Keep favorite artwork close and gather it into collections.</p><div class="browse-subnav"><button class="active" data-saved="favorites">♡ Favorites</button><button data-saved="collections">▤ Collections</button></div><div class="saved-toolbar"><span class="muted" id="saved-count">0 SAVED WORKS</span><button id="new-collection">＋ New collection</button></div><div id="saved-content"></div></section>
+<div class="search-suggestions" id="search-suggestions"></div>
+
+<section class="showcase-wrap" id="character-showcase"><div class="showcase-top"><div class="eyebrow"><span class="live-dot"></span> THE CHARACTER EDITION　/　01</div><button class="btn ghost small" onclick="openConfig()">⚙ Gallery arrangement</button></div>
+<div class="showcase" id="showcase"><div class="showcase-copy"><div class="showcase-kicker">FEATURED CHARACTER · <span id="show-franchise">DRAGON BALL</span></div><h2 id="show-name">Android 18</h2><div class="showcase-franchise" id="show-subtitle">The quiet force · Character portrait series</div><p class="showcase-desc" id="show-description">A study in composed strength and understated elegance. Explore a curated sequence of portraits, movement studies and cinematic moments.</p><div class="showcase-actions"><button class="btn primary" onclick="openViewer(mainArtwork())">View artwork ↗</button><button class="btn" onclick="openSelector()">⇄ Change character</button></div><div class="showcase-foot">CURATED CHARACTER GALLERY <span>·</span> <span id="show-count">05 SELECTED WORKS</span></div></div>
+<div class="showcase-art-stage"><div class="art-main" id="main-art" onclick="openViewer(mainArtwork())" role="button" tabindex="0" aria-label="Open featured artwork"><img id="main-img" alt="Android 18 featured artwork"><div class="main-caption"><span id="main-title">01 / NOCTURNE</span><small id="main-preset">STANDING</small></div></div><div class="side-rail" id="side-rail" aria-label="Other selected character artworks"></div><div class="showcase-index" id="show-index">01 — 05</div></div></div></section>
+<div class="section-head" id="collections"><div><h3>Worlds to wander</h3><div class="muted">Step into a universe and explore its character galleries</div></div><span class="eyebrow">02 — WORLDS</span></div><div class="collections" id="franchises"><button class="collection" type="button" data-franchise="Dragon Ball"><b>Dragon Ball</b><small>Explore the universe　↗</small><span class="world-count" id="dragonball-count">04 CHARACTERS</span></button><div class="collection" aria-label="Character Studies collection"><b>Character Studies</b><small>Portraits & interpretations</small><span class="world-count">CURATED COLLECTION</span></div><div class="collection" aria-label="Visual Experiments collection"><b>Visual Experiments</b><small>Atmosphere and form</small><span class="world-count">CURATED COLLECTION</span></div></div>
+<div class="section-head" id="characters"><div><h3>Recently admired</h3><div class="muted">A visual stream from your creative library</div></div><span class="eyebrow" id="gallery-result-count">30 WORKS</span></div><div class="filters" id="gallery-controls" aria-label="Gallery filters"><button class="chip active" type="button" data-filter="all" aria-pressed="true">All artwork</button><button class="chip" type="button" data-filter="character" aria-pressed="false">This character</button><button class="chip" type="button" data-filter="poses" aria-pressed="false">Poses</button><button class="chip" type="button" data-filter="portraits" aria-pressed="false">Portraits</button><button class="chip" type="button" id="level-visibility" aria-pressed="false">Level visibility: Off</button><button class="chip" type="button" id="preset-priority" aria-pressed="false">Preset priority: Off</button></div><div class="grid" id="artgrid" aria-live="polite"></div><div class="gallery-empty" id="gallery-empty" hidden>No artwork matches these discovery filters. Try another search or reset the category.</div>
+</div></main></div>
+<!-- Character selector: results are character records, never individual artworks -->
+<div class="modal-backdrop" id="selector-backdrop" role="dialog" aria-modal="true" aria-labelledby="selector-title" onclick="if(event.target===this)closeSelector()"><div class="selector"><div class="selector-head"><div><div class="eyebrow">THE CHARACTER DIRECTORY</div><h2 id="selector-title">Choose your next muse.</h2></div><button class="selector-close" onclick="closeSelector()" aria-label="Close character selector">×</button></div><div class="selector-tools"><input class="selector-search" id="character-search" placeholder="⌕  Search characters or franchises…" autocomplete="off"><span class="result-count" id="result-count">04 CHARACTERS</span></div><div class="character-results" id="character-results"></div><div class="selector-hint">Select a character to load their own curated gallery and selected artwork.</div></div></div>
+<div class="franchise-modal" id="franchise-modal" role="dialog" aria-modal="true" aria-labelledby="franchise-title" aria-hidden="true" onclick="if(event.target===this)closeFranchise()"><div class="franchise-dialog"><section class="franchise-hero"><div class="eyebrow"><span class="live-dot"></span> UNIVERSE DIRECTORY</div><button class="franchise-close" type="button" aria-label="Close franchise explorer" onclick="closeFranchise()">×</button><h2 id="franchise-title">Dragon Ball</h2><p id="franchise-description">Explore the characters and their individual galleries from this universe.</p></section><section class="franchise-body"><div class="franchise-toolbar"><h3>Characters</h3><small id="franchise-character-count">04 CHARACTERS</small></div><div class="franchise-characters" id="franchise-characters"></div></section></div></div>
+<div class="panel-backdrop" id="panel-backdrop" onclick="closeConfig()"></div><div class="image-picker" id="image-picker" role="dialog" aria-modal="true" aria-labelledby="image-picker-title" onclick="if(event.target===this)closeImagePicker()"><div class="image-picker-card"><div class="image-picker-head"><div><div class="eyebrow">MANUAL GALLERY OVERRIDE</div><h3 id="image-picker-title">Choose character artwork</h3><div class="muted" id="image-picker-context"></div></div><button class="selector-close" type="button" aria-label="Close image picker" onclick="closeImagePicker()">×</button></div><div class="image-picker-grid" id="image-picker-grid"></div></div></div><aside class="config-panel" id="config-panel"><div class="config-head"><div><div class="eyebrow">PERSONAL CURATION</div><h2>Gallery arrangement</h2><div class="muted" id="config-character">Android 18 · Dragon Ball</div></div><button class="selector-close" onclick="closeConfig()">×</button></div><p class="muted" style="line-height:1.65">Each position can match its assigned Full Preset automatically or use any image belonging to this character.</p><div id="config-rows"></div><button class="btn primary" style="width:100%;margin-top:12px" onclick="resetAllAuto()">↺ Reset all to automatic</button><div class="config-note">Preview only: these controls demonstrate the intended configuration experience. Gallery choices are not saved to an application library.</div></aside>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" aria-hidden="true" tabindex="-1" onclick="if(event.target===this)closeViewer()"><div class="viewer-box"><div class="viewer-art" id="viewer-art"><button class="viewer-nav prev" type="button" aria-label="Previous artwork" title="Previous artwork" onclick="navigateViewer(-1)">‹</button><img id="viewer-img" alt="Selected character artwork"><button class="viewer-nav next" type="button" aria-label="Next artwork" title="Next artwork" onclick="navigateViewer(1)">›</button></div><div class="viewer-info"><button class="close" type="button" aria-label="Close artwork viewer" onclick="closeViewer()">×</button><div class="eyebrow">IMMERSIVE ARTWORK VIEWER</div><h2 id="viewer-title" style="font:32px 'Playfair Display'">Nocturne / 18</h2><p id="viewer-context">Character context and image information live beside the artwork—not on top of it.</p><p id="viewer-meta">ANDROID 18　·　DRAGON BALL<br>FULL PRESET: STANDING<br>LEVEL: 08</p><button class="btn primary" onclick="this.textContent='✓ Quick Gen preview'">Quick Gen ✦</button> <button class="btn" onclick="this.textContent='♥ Saved in preview'">♡ Favorite</button><p style="margin-top:45px;color:#9e8490">A focused, distraction-free look at the selected work.</p></div></div></div>
+<script>
+// Embedded SVG artwork keeps this prototype fully standalone and gives each character a distinct set of works.
+function portraitSvg({bg1,bg2,hair,skin='#f0c7b4',coat='#263044',accent='#e9c7a2',pose=0}){const shift=[0,9,-8,5,-4][pose%5];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient><radialGradient id="glow"><stop stop-color="${accent}" stop-opacity=".55"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient><linearGradient id="cloth" x2="0" y2="1"><stop stop-color="${coat}"/><stop offset="1" stop-color="#17131e"/></linearGradient></defs><rect width="640" height="900" fill="url(#g)"/><circle cx="430" cy="290" r="260" fill="url(#glow)"/><path d="M0 720Q180 590 330 690T640 620V900H0Z" fill="#130e18" opacity=".42"/><path d="M${160+shift} 900Q170 610 320 570Q490 600 520 900Z" fill="url(#cloth)"/><path d="M235 390Q210 200 320 155Q445 185 430 410L410 570Q320 640 235 550Z" fill="${skin}"/><path d="M208 395Q150 180 292 105Q440 65 465 265Q470 380 415 450L405 300Q365 260 326 260Q270 310 226 450Z" fill="${hair}"/><path d="M240 410Q270 365 300 390M350 390Q380 365 405 405" fill="none" stroke="#573d45" stroke-width="8" stroke-linecap="round"/><path d="M300 475Q330 490 360 470" fill="none" stroke="#9b5d66" stroke-width="7" stroke-linecap="round"/><path d="M255 555Q320 600 390 550L430 650Q320 705 210 650Z" fill="${accent}" opacity=".75"/><path d="M140 900Q170 675 270 630L320 700L370 630Q485 680 520 900Z" fill="url(#cloth)"/><path d="M80 0H560" stroke="${accent}" stroke-opacity=".35" stroke-width="2"/><path d="M60 760L580 170" stroke="white" stroke-opacity=".12" stroke-width="2"/><text x="42" y="840" fill="${accent}" font-family="Georgia" font-size="18" letter-spacing="8" opacity=".75">ATELIER STUDY · ${String(pose+1).padStart(2,'0')}</text></svg>`}
+function svgUrl(o){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(portraitSvg(o))}
+const characters={
+ android18:{name:'Android 18',franchise:'Dragon Ball',subtitle:'The quiet force · Character portrait series',description:'A study in composed strength and understated elegance. Explore a curated sequence of portraits, movement studies and cinematic moments.',accent:'#c77b8f',works:[['Nocturne / 18','Standing',{bg1:'#3b1728',bg2:'#c16f86',hair:'#e4d7c4',coat:'#263348',accent:'#e6c9a0'}],['Rose Protocol','Sitting',{bg1:'#30253d',bg2:'#9c6c86',hair:'#e7ddc8',coat:'#39404d',accent:'#e4b7bb'}],['Quiet Voltage','Fighting',{bg1:'#171d35',bg2:'#6d719b',hair:'#d7c9b6',coat:'#31364d',accent:'#d5a1a9'}],['Porcelain Hour','Portrait',{bg1:'#59343b',bg2:'#d49b91',hair:'#f0e3ce',coat:'#49303c',accent:'#f0d5bd'}],['After the Storm','Close-up',{bg1:'#252b35',bg2:'#9b7885',hair:'#e3d6c3',coat:'#263044',accent:'#d9b9a7'}]]},
+ bulma:{name:'Bulma',franchise:'Dragon Ball',subtitle:'Inventive spirit · Capsule-era studies',description:'Bright curiosity, restless invention and unmistakable style. A character edit moving between thoughtful portraits and kinetic moments.',accent:'#7696c4',works:[['Rose Protocol / B','Standing',{bg1:'#25364f',bg2:'#8da9cf',hair:'#4b86c7',coat:'#354a68',accent:'#edc5b8'}],['Capsule Daydream','Sitting',{bg1:'#263e50',bg2:'#8fb6ba',hair:'#4d8bc8',coat:'#38566a',accent:'#e9c9a0'}],['Inventor at Dawn','Fighting',{bg1:'#26304c',bg2:'#8d7caa',hair:'#4a83c4',coat:'#273c58',accent:'#e3b8ad'}],['Blue Hour','Portrait',{bg1:'#24354e',bg2:'#a2b4cf',hair:'#5b91c9',coat:'#384a61',accent:'#f1d6c0'}],['A Little Starlight','Close-up',{bg1:'#4b3858',bg2:'#c18fa6',hair:'#4e87c5',coat:'#333a57',accent:'#f0c9bd'}]]},
+ goku:{name:'Son Goku',franchise:'Dragon Ball',subtitle:'Limitless resolve · Warrior studies',description:'A celebration of motion, focus and boundless energy. Discover a sequence of dynamic character studies and quieter moments.',accent:'#d38c5c',works:[['Beyond the Horizon','Standing',{bg1:'#4d2531',bg2:'#e39a59',hair:'#1c1720',coat:'#d65e35',accent:'#f2c88b'}],['Stillness Before','Sitting',{bg1:'#30374e',bg2:'#b17b5c',hair:'#17141a',coat:'#34445a',accent:'#e9c09a'}],['Limit Break','Fighting',{bg1:'#5b1d29',bg2:'#e36b42',hair:'#21151a',coat:'#d45c38',accent:'#f5c77c'}],['Sunlit Resolve','Portrait',{bg1:'#493342',bg2:'#c68a64',hair:'#21151a',coat:'#4a4352',accent:'#f0d0a0'}],['Quiet Flame','Close-up',{bg1:'#332331',bg2:'#a95b4b',hair:'#17141a',coat:'#3e2930',accent:'#e9b77f'}]]},
+ vegeta:{name:'Vegeta',franchise:'Dragon Ball',subtitle:'Royal intensity · Saiyan portrait studies',description:'A precise visual study of pride, discipline and contained power, framed through dramatic light and sculptural composition.',accent:'#8e8eb9',works:[['Crown of Silence','Standing',{bg1:'#23263e',bg2:'#7e759e',hair:'#17141d',coat:'#33405a',accent:'#d6c5df'}],['Cold Orbit','Sitting',{bg1:'#202d43',bg2:'#788ea9',hair:'#17141d',coat:'#34475b',accent:'#c5d0dc'}],['Royal Ascent','Fighting',{bg1:'#34233c',bg2:'#a35e78',hair:'#17141d',coat:'#38415b',accent:'#e0b5c5'}],['Violet Hour','Portrait',{bg1:'#30283e',bg2:'#a58bab',hair:'#17141d',coat:'#3d354c',accent:'#e2c6d2'}],['Gravity','Close-up',{bg1:'#1d2638',bg2:'#6d7798',hair:'#17141d',coat:'#2b3b50',accent:'#d4c4dc'}]]}
+};
+// B1 — extensible library seed. Each franchise owns characters; each character owns artwork.
+characters.naruto={name:'Naruto Uzumaki',franchise:'Naruto',subtitle:'Unbreakable spirit · Shinobi studies',description:'A sample character record demonstrating a second franchise and its own artwork collection.',accent:'#d58a54',works:[
+ ['Hidden Leaf Dawn','Standing',{bg1:'#4a3027',bg2:'#d58a54',hair:'#e9a64f',coat:'#33475a',accent:'#f2d09a'}],
+ ['Quiet Resolve','Sitting',{bg1:'#26394a',bg2:'#7295a4',hair:'#e9a64f',coat:'#34465b',accent:'#e9c9a0'}],
+ ['Rasengan Study','Fighting',{bg1:'#203a54',bg2:'#4e91bd',hair:'#e9a64f',coat:'#30465d',accent:'#b9dff0'}],
+ ['Village Portrait','Portrait',{bg1:'#59403a',bg2:'#c58b69',hair:'#e9a64f',coat:'#3e4654',accent:'#f0d0ad'}],
+ ['After the Mission','Close-up',{bg1:'#34313c',bg2:'#9c7868',hair:'#e9a64f',coat:'#303d4b',accent:'#e6c4a0'}]
+]};
+characters.spidergwen={name:'Spider-Gwen',franchise:'Marvel',subtitle:'Across the city · Hero studies',description:'A sample comics character record demonstrating the same franchise-to-character-to-artwork hierarchy.',accent:'#c77b9d',works:[
+ ['Ghost-Spider','Standing',{bg1:'#292b45',bg2:'#b36e91',hair:'#e8dce0',coat:'#3c3655',accent:'#f1c9d6'}],
+ ['City in Bloom','Sitting',{bg1:'#25384c',bg2:'#8c7298',hair:'#e8dce0',coat:'#35465b',accent:'#e5b5c8'}],
+ ['Webline Motion','Fighting',{bg1:'#282b48',bg2:'#c35d7f',hair:'#e8dce0',coat:'#303b58',accent:'#f0c5d0'}],
+ ['Neon Rooftop','Portrait',{bg1:'#29253e',bg2:'#a65b82',hair:'#e8dce0',coat:'#39415a',accent:'#e9c4d1'}],
+ ['Midnight Swing','Close-up',{bg1:'#202638',bg2:'#82678d',hair:'#e8dce0',coat:'#30394f',accent:'#d9c1dd'}]
+]};
+const franchiseCatalog={
+ 'Dragon Ball':{id:'dragon-ball',kind:'Anime',description:'Explore the characters and their individual galleries from this universe.'},
+ 'Naruto':{id:'naruto',kind:'Anime',description:'A shinobi world of resolve, rivalries and character studies.'},
+ 'Marvel':{id:'marvel',kind:'Comics',description:'Explore heroes and their individual character artwork collections.'}
+};
+function buildLibraryModel(){
+ const grouped={};
+ Object.entries(characters).forEach(([characterId,character])=>{
+  const franchiseName=character.franchise;
+  if(!grouped[franchiseName]){
+   const meta=franchiseCatalog[franchiseName]||{id:franchiseName.toLowerCase().replace(/[^a-z0-9]+/g,'-'),kind:'Other',description:'Explore characters and their individual artwork galleries.'};
+   grouped[franchiseName]={...meta,name:franchiseName,characters:[]};
+  }
+  grouped[franchiseName].characters.push({id:characterId,name:character.name,artwork:character.works.map((work,index)=>({id:characterId+'-'+(index+1),title:work[0],fullPreset:work[1],index}))});
+ });
+ return grouped;
+}
+let libraryModel=buildLibraryModel();
+function refreshLibraryModel(){libraryModel=buildLibraryModel();return libraryModel}
+function renderFranchiseCards(){
+ const host=document.getElementById('franchises');if(!host)return;host.innerHTML='';
+ Object.values(libraryModel).forEach(franchise=>{
+  const card=document.createElement('button');card.type='button';card.className='collection';card.dataset.franchise=franchise.name;
+  const title=document.createElement('b');title.textContent=franchise.name;
+  const desc=document.createElement('small');desc.textContent=franchise.kind+' · Explore character galleries';
+  const count=document.createElement('span');count.className='world-count';count.textContent=String(franchise.characters.length).padStart(2,'0')+' CHARACTERS';
+  card.append(title,desc,count);card.addEventListener('click',()=>openFranchise(franchise.name));host.append(card);
+ });
+}
+
+function getArtworkRecords(){
+ const records=[];
+ Object.entries(characters).forEach(([characterId,character])=>{
+  character.works.forEach((work,index)=>{
+   records.push({id:characterId+'-'+(index+1),characterId,characterName:character.name,franchise:character.franchise,title:work[0],preset:work[1],index,src:artworkFor(characterId,index).src});
+  });
+ });
+ return records;
+}
+function renderArtworkGallery(){
+ const host=document.getElementById('artgrid');if(!host)return;host.innerHTML='';
+ getArtworkRecords().forEach((item,position)=>{
+  const card=document.createElement('article');card.className='art-card';card.tabIndex=0;
+  card.dataset.artworkId=item.id;card.dataset.galleryOrder=String(position);card.dataset.title=item.title;card.dataset.character=item.characterName;card.dataset.franchise=item.franchise;card.dataset.preset=item.preset;card.dataset.category=['Standing','Sitting','Fighting'].includes(item.preset.toLowerCase().replace(/^./,c=>c.toUpperCase()))?'poses':'portraits';card.dataset.level='8';
+  const visual=document.createElement('div');visual.className='art-image';
+  const img=document.createElement('img');img.src=item.src;img.alt=item.characterName+' — '+item.title;img.loading=position>5?'lazy':'eager';
+  const index=document.createElement('span');index.className='art-index';index.textContent=String(position+1).padStart(2,'0');
+  const quick=document.createElement('button');quick.type='button';quick.className='quick';quick.textContent='✦ Quick Gen';quick.setAttribute('aria-label','Quick Gen '+item.title);
+  const heart=document.createElement('button');heart.type='button';heart.className='heart';heart.textContent='♡';heart.setAttribute('aria-label','Favorite '+item.title);
+  const level=document.createElement('span');level.className='art-level';level.textContent='LVL 08';level.hidden=true;visual.append(img,index,quick,heart,level);
+  const meta=document.createElement('div');meta.className='art-meta';
+  const copy=document.createElement('div'),title=document.createElement('b'),sub=document.createElement('small'),arrow=document.createElement('span');
+  title.textContent=item.title;sub.textContent=item.characterName+' · '+item.franchise+' · '+item.preset;arrow.textContent='↗';
+  copy.append(title,sub);meta.append(copy,arrow);card.append(visual,meta);
+  card.addEventListener('click',e=>{if(e.target.closest('button'))return;openViewer(item,item.characterId)});
+  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();openViewer(item,item.characterId)}});
+  quick.addEventListener('click',e=>{e.stopPropagation();quick.textContent='✓ Queued (preview)';quick.disabled=true});
+  heart.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(item.id)});
+  host.append(card);
+ });
+}
+
+let current='android18',activeIndex=0,transitionTimer=null,manualSlots={};const presets=['Standing','Sitting','Fighting','Portrait','Close-up'];
+function artworkFor(key,index){const w=characters[key].works[index];return {title:w[0],preset:w[1],src:svgUrl({...w[2],pose:index})}}
+function slotState(slot){return manualSlots[current+':'+slot]||{mode:'auto',preset:presets[slot]}}
+function resolveSlotIndex(slot){
+ const state=slotState(slot),works=characters[current].works;
+ if(state.mode==='cleared')return -1;
+ if(state.mode==='manual'&&Number.isInteger(state.index)&&works[state.index])return state.index;
+ const match=works.findIndex(w=>w[1]===state.preset);
+ return match>=0?match:(slot<works.length?slot:0);
+}
+function mainArtwork(){
+ const idx=resolveSlotIndex(0);
+ if(idx<0&&!document.getElementById('showcase').dataset.userPromoted)return null;
+ return artworkFor(current,idx>=0?idx:Math.max(0,activeIndex));
+}
+function renderShowcase(){
+ const c=characters[current],show=document.getElementById('showcase'),configuredMain=resolveSlotIndex(0);
+ if(!show.dataset.userPromoted)activeIndex=configuredMain>=0?configuredMain:-1;
+ show.style.setProperty('--accent',c.accent);
+ document.getElementById('show-name').textContent=c.name;
+ document.getElementById('show-franchise').textContent=c.franchise.toUpperCase();
+ document.getElementById('show-subtitle').textContent=c.subtitle;
+ document.getElementById('show-description').textContent=c.description;
+ const selectedSlots=[0,1,2,3,4].filter(slot=>resolveSlotIndex(slot)>=0).length;
+ document.getElementById('show-count').textContent=String(selectedSlots).padStart(2,'0')+' GALLERY POSITIONS FILLED';
+ document.getElementById('show-index').textContent=activeIndex>=0
+  ?String(activeIndex+1).padStart(2,'0')+' / '+String(c.works.length).padStart(2,'0')
+  :'— / '+String(c.works.length).padStart(2,'0');
+ const main=activeIndex>=0?artworkFor(current,activeIndex):null;
+ const mainEl=document.getElementById('main-art'),mainImg=document.getElementById('main-img');
+ mainEl.classList.toggle('is-empty',!main);
+ mainEl.setAttribute('aria-label',main?'Open '+c.name+' — '+main.title:'No main artwork selected. Use Gallery arrangement to choose one.');
+ mainEl.setAttribute('aria-disabled',main?'false':'true');
+ mainImg.style.display=main?'block':'none';mainImg.src=main?main.src:'';mainImg.alt=main?c.name+' — '+main.title:'No main artwork selected';
+ document.getElementById('main-title').textContent=main?String(activeIndex+1).padStart(2,'0')+' / '+main.title.toUpperCase():'NO IMAGE SELECTED';
+ document.getElementById('main-preset').textContent=main?main.preset.toUpperCase():'—';
+ const rail=document.getElementById('side-rail');rail.innerHTML='';
+ [1,2,3,4].forEach(slot=>{
+  const idx=resolveSlotIndex(slot);if(idx<0||idx===activeIndex)return;
+  const w=c.works[idx],b=document.createElement('button');b.className='side-thumb';b.type='button';
+  b.title='Make '+w[0]+' the featured image';b.setAttribute('aria-label','Make '+w[0]+' the main image');
+  b.setAttribute('aria-pressed','false');b.dataset.gallerySlot=String(slot);
+  const im=document.createElement('img');im.src=artworkFor(current,idx).src;im.alt='';
+  b.append(im);b.onclick=()=>promoteArtwork(idx);rail.append(b);
+ });
+ document.getElementById('config-character').textContent=c.name+' · '+c.franchise;
+ renderConfig();
+}
+
+function promoteArtwork(i){
+ if(!Number.isInteger(i)||!characters[current].works[i])return;
+ activeIndex=i;manualSlots[current+':0']={mode:'manual',preset:presets[0],index:i};document.getElementById('showcase').dataset.userPromoted='';
+ const s=document.getElementById('showcase');s.classList.remove('is-entering');s.classList.add('is-transitioning');
+ clearTimeout(transitionTimer);
+ transitionTimer=setTimeout(()=>{
+  renderShowcase();applyGalleryDiscovery();s.classList.remove('is-transitioning');s.classList.add('is-entering');
+  transitionTimer=setTimeout(()=>s.classList.remove('is-entering'),650);
+ },170);
+}
+
+let selectorReturnFocus=null;
+function openSelector(){const b=document.getElementById('selector-backdrop');selectorReturnFocus=document.activeElement;b.classList.add('open');const input=document.getElementById('character-search');input.value='';renderCharacterCards('');setTimeout(()=>input.focus(),80)}
+function closeSelector(){document.getElementById('selector-backdrop').classList.remove('open');if(selectorReturnFocus&&typeof selectorReturnFocus.focus==='function')selectorReturnFocus.focus();selectorReturnFocus=null}
+function renderCharacterCards(q){const box=document.getElementById('character-results');box.innerHTML='';let count=0;Object.entries(characters).forEach(([key,c])=>{if(!(c.name+' '+c.franchise).toLowerCase().includes(q.toLowerCase()))return;count++;const card=document.createElement('button');card.type='button';card.className='character-card'+(key===current?' current':'');card.innerHTML=`<img alt="${c.name} character artwork"><div class="character-card-copy"><b>${c.name}</b><small>${c.franchise}</small><em>${key===current?'Currently featured':'View character gallery'}　↗</em></div>`;card.querySelector('img').src=artworkFor(key,0).src;card.onclick=()=>selectCharacter(key);box.append(card)});document.getElementById('result-count').textContent=String(count).padStart(2,'0')+' CHARACTERS';if(!count)box.innerHTML='<div class="no-results">No characters found. Try another name or franchise.</div>'}
+document.getElementById('character-search').addEventListener('input',e=>renderCharacterCards(e.target.value));function selectCharacter(key){if(key===current){closeSelector();return}closeSelector();const s=document.getElementById('showcase');s.classList.remove('is-entering');s.classList.add('is-transitioning');clearTimeout(transitionTimer);transitionTimer=setTimeout(()=>{current=key;activeIndex=Math.max(0,resolveSlotIndex(0));document.getElementById('showcase').dataset.userPromoted='';renderShowcase();applyGalleryDiscovery();s.classList.remove('is-transitioning');s.classList.add('is-entering');transitionTimer=setTimeout(()=>s.classList.remove('is-entering'),700)},210)}
+
+
+let franchiseReturnFocus=null;
+function openFranchise(name){
+ const franchise=libraryModel[name];const keys=franchise?franchise.characters.map(c=>c.id):Object.keys(characters).filter(key=>characters[key].franchise===name);
+ if(!keys.length)return;
+ const modal=document.getElementById('franchise-modal');
+ franchiseReturnFocus=document.activeElement;
+ document.getElementById('franchise-title').textContent=name;
+ document.getElementById('franchise-description').textContent=(franchise&&franchise.description)||('Meet the characters of '+name+'. Choose a character to open their featured gallery and explore their selected artwork.');
+ document.getElementById('franchise-character-count').textContent=String(keys.length).padStart(2,'0')+' CHARACTERS';
+ const grid=document.getElementById('franchise-characters');grid.innerHTML='';
+ keys.forEach(key=>{
+  const c=characters[key],card=document.createElement('button');card.type='button';card.className='franchise-character';
+  const img=document.createElement('img');img.src=artworkFor(key,0).src;img.alt=c.name+' artwork';
+  const copy=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small');
+  title.textContent=c.name;sub.textContent=c.subtitle;copy.append(title,sub);card.append(img,copy);
+  card.addEventListener('click',()=>{closeFranchise();selectCharacter(key);document.getElementById('character-showcase').scrollIntoView({behavior:'smooth',block:'start'})});
+  grid.append(card);
+ });
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ requestAnimationFrame(()=>modal.querySelector('.franchise-close').focus());
+}
+function closeFranchise(){
+ const modal=document.getElementById('franchise-modal');if(!modal.classList.contains('open'))return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+ if(franchiseReturnFocus&&typeof franchiseReturnFocus.focus==='function')franchiseReturnFocus.focus();
+ franchiseReturnFocus=null;
+}
+refreshLibraryModel();renderFranchiseCards();
+
+let viewerCharacterKey=current,viewerIndex=0,viewerChangeTimer=null,wheelLock=false,touchStartX=0,touchStartY=0,viewerScrollY=0,viewerBodyStyles=null,viewerReturnFocus=null,wheelCooldownTimer=null;
+function updateViewerDetails(){
+ const item=artworkFor(viewerCharacterKey,viewerIndex),c=characters[viewerCharacterKey],img=document.getElementById('viewer-img'),art=document.getElementById('viewer-art');
+ img.src=item.src;img.alt=c.name+' — '+item.title;
+ document.getElementById('viewer-title').textContent=item.title;
+ document.getElementById('viewer-context').textContent=c.name+' · '+c.franchise+' — selected character artwork.';
+ document.getElementById('viewer-meta').innerHTML=c.name.toUpperCase()+'　·　'+c.franchise.toUpperCase()+'<br>FULL PRESET: '+item.preset.toUpperCase()+'<br>LEVEL: '+String(item.level||8).padStart(2,'0')+'<br>ARTWORK: '+String(viewerIndex+1).padStart(2,'0')+' OF '+String(c.works.length).padStart(2,'0');
+  const favoriteButton=document.querySelector('#viewer .viewer-info .btn:not(.primary)');
+  if(favoriteButton&&typeof browseState!=='undefined'){const saved=browseState.favorites.has(viewerCharacterKey+'-'+(viewerIndex+1));favoriteButton.textContent=saved?'♥ Favorited':'♡ Favorite';favoriteButton.setAttribute('aria-pressed',String(saved));}
+}
+function renderViewerArtwork(animate=true){
+ const art=document.getElementById('viewer-art');
+ clearTimeout(viewerChangeTimer);
+ if(!animate){art.classList.remove('is-changing');updateViewerDetails();return}
+ art.classList.add('is-changing');
+ viewerChangeTimer=setTimeout(()=>{updateViewerDetails();art.classList.remove('is-changing')},130);
+}
+function lockViewerBackground(){
+ if(viewerBodyStyles)return;
+ viewerScrollY=window.scrollY;
+ const body=document.body;
+ viewerBodyStyles={position:body.style.position,top:body.style.top,left:body.style.left,right:body.style.right,width:body.style.width,overflow:body.style.overflow,paddingRight:body.style.paddingRight};
+ const scrollbarWidth=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
+ body.style.position='fixed';body.style.top=`-${viewerScrollY}px`;body.style.left='0';body.style.right='0';body.style.width='100%';body.style.overflow='hidden';
+ if(scrollbarWidth)body.style.paddingRight=scrollbarWidth+'px';
+}
+function unlockViewerBackground(){
+ if(!viewerBodyStyles)return;
+ const body=document.body;
+ Object.assign(body.style,viewerBodyStyles);viewerBodyStyles=null;
+ window.scrollTo(0,viewerScrollY);
+}
+function openViewer(item,characterKey=current){
+ if(item===null)return;
+ if(!characters[characterKey])return;
+ viewerReturnFocus=document.activeElement;
+ viewerCharacterKey=characterKey;
+ if(item){
+  const found=characters[viewerCharacterKey].works.findIndex(w=>w[0]===item.title);
+  viewerIndex=found>=0?found:Math.max(0,activeIndex);
+ }else viewerIndex=Math.max(0,activeIndex);
+ renderViewerArtwork(false);lockViewerBackground();
+ const modal=document.getElementById('viewer');
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ requestAnimationFrame(()=>modal.querySelector('.close').focus());
+}
+function navigateViewer(direction){
+ const total=characters[viewerCharacterKey].works.length;if(total<2)return;
+ viewerIndex=(viewerIndex+direction+total)%total;renderViewerArtwork(true);
+}
+function closeViewer(){
+ const modal=document.getElementById('viewer');
+ if(!modal.classList.contains('open'))return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+ clearTimeout(viewerChangeTimer);document.getElementById('viewer-art').classList.remove('is-changing');
+ unlockViewerBackground();
+ if(viewerReturnFocus&&typeof viewerReturnFocus.focus==='function')viewerReturnFocus.focus();
+ viewerReturnFocus=null;
+}
+function trapViewerFocus(e){
+ if(e.key!=='Tab'||!document.getElementById('viewer').classList.contains('open'))return;
+ const modal=document.getElementById('viewer');
+ const focusable=[...modal.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+ if(!focusable.length){e.preventDefault();modal.focus();return}
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+}
+
+
+let choosingSlot=null;
+function openConfig(){document.getElementById('panel-backdrop').classList.add('open');document.getElementById('config-panel').classList.add('open');renderConfig()}
+function closeConfig(){document.getElementById('panel-backdrop').classList.remove('open');document.getElementById('config-panel').classList.remove('open');closeImagePicker()}
+function renderConfig(){
+ const box=document.getElementById('config-rows');if(!box)return;box.innerHTML='';const c=characters[current];
+ ['Main image','Side image 1','Side image 2','Side image 3','Side image 4'].forEach((label,slot)=>{
+  const state=slotState(slot),idx=resolveSlotIndex(slot),selected=idx>=0?c.works[idx][0]:'No image selected';
+  const row=document.createElement('div');row.className='config-row';
+  row.innerHTML=`<div class="config-row-top"><b>${label}</b><span class="eyebrow">${state.mode==='auto'?'AUTO MATCH':state.mode==='manual'?'MANUAL OVERRIDE':'CLEARED'}</span></div><small>Selection · ${selected}</small><label class="config-preset-label">Full Preset <select data-role="preset" aria-label="Full Preset for ${label}">${presets.map(p=>`<option value="${p}" ${p===state.preset?'selected':''}>${p}</option>`).join('')}</select></label><div class="config-actions"><button class="${state.mode==='auto'?'active':''}" data-action="auto">Auto Match</button><button data-action="choose">Choose Image</button><button data-action="clear">Clear</button><button data-action="reset">Reset to Auto</button></div>`;
+  row.querySelector('[data-role="preset"]').onchange=e=>{
+   const key=current+':'+slot,prior=slotState(slot);manualSlots[key]={...prior,preset:e.target.value};
+   if(slot===0&&prior.mode==='auto'){const resolved=resolveSlotIndex(0);if(resolved>=0)activeIndex=resolved;document.getElementById('showcase').dataset.userPromoted=''}
+   renderConfig();renderShowcase();
+  };
+  row.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+   const a=btn.dataset.action,key=current+':'+slot;
+   if(a==='auto')manualSlots[key]={mode:'auto',preset:state.preset};
+   if(a==='choose'){openImagePicker(slot);return}
+   if(a==='clear')manualSlots[key]={mode:'cleared',preset:state.preset};
+   if(a==='reset')manualSlots[key]={mode:'auto',preset:state.preset};
+   if(slot===0){const resolved=resolveSlotIndex(0);activeIndex=resolved;document.getElementById('showcase').dataset.userPromoted=''}
+   renderConfig();renderShowcase();
+  });
+  box.append(row);
+ });
+}
+function openImagePicker(slot){
+ choosingSlot=slot;const c=characters[current],grid=document.getElementById('image-picker-grid');
+ document.getElementById('image-picker-context').textContent=c.name+' · '+c.franchise+' — choose any artwork belonging to this character.';
+ document.getElementById('image-picker-title').textContent='Choose '+(slot===0?'main image':'side image '+slot);grid.innerHTML='';
+ c.works.forEach((w,i)=>{const choice=document.createElement('button');choice.type='button';choice.className='image-choice';
+  choice.innerHTML=`<img alt=""><span><b>${w[0]}</b><br><small>${w[1]}</small></span>`;
+  choice.querySelector('img').src=artworkFor(current,i).src;choice.querySelector('img').alt=c.name+' — '+w[0];
+  choice.onclick=()=>{const target=choosingSlot;manualSlots[current+':'+target]={mode:'manual',preset:slotState(target).preset,index:i};
+   if(target===0){activeIndex=i;document.getElementById('showcase').dataset.userPromoted=''}
+   closeImagePicker();renderConfig();renderShowcase();
+  };grid.append(choice);
+ });
+ document.getElementById('image-picker').classList.add('open');
+}
+function closeImagePicker(){document.getElementById('image-picker').classList.remove('open');choosingSlot=null}
+function resetAllAuto(){
+ Object.keys(manualSlots).filter(k=>k.startsWith(current+':')).forEach(k=>delete manualSlots[k]);
+ document.getElementById('showcase').dataset.userPromoted='';
+ activeIndex=resolveSlotIndex(0);renderConfig();renderShowcase();
+}
+
+
+// B3 — unified discovery state. Search spans artwork, character, franchise and preset metadata.
+const discoveryState={category:'all',query:'',showLevels:false,presetPriority:false};
+const presetRank={'Fighting':0,'Standing':1,'Portrait':2,'Close-up':3,'Sitting':4};
+function applyGalleryDiscovery(){
+ const cards=[...document.querySelectorAll('#artgrid .art-card')],q=discoveryState.query.trim().toLowerCase();
+ const characterScope=(browseState&&browseState.route==='explore'&&browseState.level==='character'&&browseState.character)?characters[browseState.character].name:null;
+ let visible=0;
+ cards.forEach(card=>{
+  const searchable=[card.dataset.title,card.dataset.character,card.dataset.franchise,card.dataset.preset].join(' ').toLowerCase(),preset=card.dataset.preset;
+  const matchesQuery=!q||searchable.includes(q),matchesScope=!characterScope||card.dataset.character===characterScope;
+  const matchesCategory=discoveryState.category==='all'||(discoveryState.category==='character'&&(characterScope?matchesScope:card.dataset.character===characters[current].name))||(discoveryState.category==='poses'&&['Standing','Sitting','Fighting'].includes(preset))||(discoveryState.category==='portraits'&&['Portrait','Close-up'].includes(preset));
+  const show=matchesQuery&&matchesScope&&matchesCategory;card.hidden=!show;
+  const level=card.querySelector('.art-level');if(level)level.hidden=!discoveryState.showLevels;if(show)visible++;
+ });
+ cards.sort((a,b)=>discoveryState.presetPriority?((presetRank[a.dataset.preset]??99)-(presetRank[b.dataset.preset]??99)||a.dataset.character.localeCompare(b.dataset.character)||a.dataset.title.localeCompare(b.dataset.title)):(Number(a.dataset.galleryOrder)-Number(b.dataset.galleryOrder)));
+ cards.forEach(card=>document.getElementById('artgrid').append(card));
+ const empty=document.getElementById('gallery-empty');if(empty)empty.hidden=visible!==0;
+ const countLabel=document.getElementById('gallery-result-count');if(countLabel)countLabel.textContent=visible+' WORKS';
+}
+document.querySelector('#search').addEventListener('input',e=>{
+ discoveryState.query=e.target.value;
+ applyGalleryDiscovery();
+});
+document.querySelectorAll('#gallery-controls [data-filter]').forEach(button=>button.addEventListener('click',()=>{
+ discoveryState.category=button.dataset.filter;
+ document.querySelectorAll('#gallery-controls [data-filter]').forEach(b=>{
+  const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+ });
+ applyGalleryDiscovery();
+}));
+document.getElementById('level-visibility').addEventListener('click',e=>{
+ discoveryState.showLevels=!discoveryState.showLevels;
+ e.currentTarget.textContent='Level visibility: '+(discoveryState.showLevels?'On':'Off');
+ e.currentTarget.setAttribute('aria-pressed',String(discoveryState.showLevels));
+ e.currentTarget.classList.toggle('active',discoveryState.showLevels);
+ applyGalleryDiscovery();
+});
+document.getElementById('preset-priority').addEventListener('click',e=>{
+ discoveryState.presetPriority=!discoveryState.presetPriority;
+ e.currentTarget.textContent='Preset priority: '+(discoveryState.presetPriority?'On':'Off');
+ e.currentTarget.setAttribute('aria-pressed',String(discoveryState.presetPriority));
+ e.currentTarget.classList.toggle('active',discoveryState.presetPriority);
+ applyGalleryDiscovery();
+});
+document.addEventListener('keydown',e=>{const isViewerOpen=document.getElementById('viewer').classList.contains('open');if(e.key==='Escape'){if(document.getElementById('franchise-modal').classList.contains('open')){e.preventDefault();closeFranchise();return}if(isViewerOpen){e.preventDefault();closeViewer();return}closeSelector();closeConfig()}if(isViewerOpen){if(e.key==='ArrowLeft'){e.preventDefault();navigateViewer(-1)}else if(e.key==='ArrowRight'){e.preventDefault();navigateViewer(1)}trapViewerFocus(e)}if((e.key==='Enter'||e.key===' ')&&document.activeElement.id==='main-art'){e.preventDefault();openViewer(mainArtwork())}});
+const viewer=document.getElementById('viewer'),viewerArt=document.getElementById('viewer-art');
+// Consume every wheel event while the viewer is open so neither the document nor its panels scroll.
+// Only wheel gestures over the artwork change the selected image.
+viewer.addEventListener('wheel',e=>{
+ if(!viewer.classList.contains('open'))return;
+ e.preventDefault();e.stopPropagation();
+ if(!viewerArt.contains(e.target)||wheelLock||Math.abs(e.deltaY)<18)return;
+ wheelLock=true;navigateViewer(e.deltaY>0?1:-1);
+ clearTimeout(wheelCooldownTimer);wheelCooldownTimer=setTimeout(()=>{wheelLock=false},520);
+},{passive:false});
+viewerArt.addEventListener('touchstart',e=>{if(!e.changedTouches.length)return;touchStartX=e.changedTouches[0].clientX;touchStartY=e.changedTouches[0].clientY},{passive:true});
+viewerArt.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25)navigateViewer(dx<0?1:-1)},{passive:true});
+refreshLibraryModel();renderFranchiseCards();renderArtworkGallery();renderShowcase();applyGalleryDiscovery();
+
+// Browse IA navigation layer — Browse tab only.
+var browseState={route:'explore',view:'artwork',level:'root',franchise:null,character:null,savedView:'favorites',favorites:new Set(),collections:[]};
+const E={showcase:document.getElementById('character-showcase'),worldHead:document.getElementById('collections'),worlds:document.getElementById('franchises'),galleryHead:document.getElementById('characters'),controls:document.getElementById('gallery-controls'),grid:document.getElementById('artgrid'),empty:document.getElementById('gallery-empty'),directory:document.getElementById('directory-view'),saved:document.getElementById('saved-view'),subnav:document.getElementById('explore-subnav'),context:document.getElementById('browse-context')};
+function vis(el,on){if(el)el.hidden=!on}
+function routeSaved(){document.querySelector('header .crumb').innerHTML='<span>VELVET</span>　/　 SAVED';browseState.route='saved';E.saved.hidden=false;E.subnav.hidden=true;E.directory.hidden=true;[E.showcase,E.worldHead,E.worlds,E.galleryHead,E.controls,E.grid,E.empty,E.context].forEach(x=>vis(x,false));document.querySelectorAll('.nav [data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route==='saved'));renderSaved()}
+function rootArtwork(){document.querySelector('header .crumb').innerHTML='<span>VELVET</span>　/　 EXPLORE　/　 ARTWORK';browseState.route='explore';browseState.view='artwork';browseState.level='root';browseState.franchise=null;browseState.character=null;discoveryState.category='all';discoveryState.query='';document.getElementById('search').value='';document.querySelectorAll('#gallery-controls [data-filter]').forEach(b=>{const active=b.dataset.filter==='all';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});E.saved.hidden=true;E.directory.hidden=true;E.subnav.hidden=false;E.context.hidden=true;[E.showcase,E.worldHead,E.worlds,E.galleryHead,E.controls,E.grid,E.empty].forEach(x=>vis(x,true));document.querySelectorAll('.nav [data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route==='explore'));document.querySelectorAll('[data-explore]').forEach(b=>b.classList.toggle('active',b.dataset.explore==='artwork'));document.querySelector('#characters h3').textContent='Recently admired';document.querySelector('#characters .muted').textContent='A visual stream from your creative library';applyGalleryDiscovery()}
+function directoryBase(title,desc,count){document.querySelector('header .crumb').innerHTML='<span>VELVET</span>　/　 EXPLORE　/　 '+title.toUpperCase();E.saved.hidden=true;E.subnav.hidden=false;E.directory.hidden=false;[E.showcase,E.worldHead,E.worlds,E.galleryHead,E.controls,E.grid,E.empty].forEach(x=>vis(x,false));document.querySelectorAll('.nav [data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route==='explore'));document.getElementById('directory-title').textContent=title;document.getElementById('directory-description').textContent=desc;document.getElementById('directory-count').textContent=count;document.getElementById('directory-grid').innerHTML=''}
+function rootWorlds(){browseState.route='explore';browseState.view='worlds';browseState.level='root';browseState.franchise=null;directoryBase('Worlds','Choose a universe to meet its characters and explore their artwork.',Object.keys(libraryModel).length+' WORLDS');E.context.hidden=true;document.querySelectorAll('[data-explore]').forEach(b=>b.classList.toggle('active',b.dataset.explore==='worlds'));Object.values(libraryModel).forEach(f=>{const b=document.createElement('button');b.className='directory-card';const im=document.createElement('img');im.src=artworkFor(f.characters[0].id,0).src;im.alt=f.name;const d=document.createElement('div');d.innerHTML='<b></b><small></small>';d.querySelector('b').textContent=f.name;d.querySelector('small').textContent=f.kind+' · '+f.characters.length+' characters';b.append(im,d);b.onclick=()=>openFranchisePage(f.name);document.getElementById('directory-grid').append(b)});window.scrollTo({top:0,behavior:'smooth'})}
+function rootCharacters(){browseState.route='explore';browseState.view='characters';browseState.level='root';directoryBase('Characters','Browse every character across all worlds.',Object.keys(characters).length+' CHARACTERS');E.context.hidden=true;document.querySelectorAll('[data-explore]').forEach(b=>b.classList.toggle('active',b.dataset.explore==='characters'));Object.entries(characters).forEach(([key,c])=>{const b=document.createElement('button');b.className='directory-card';const im=document.createElement('img');im.src=artworkFor(key,0).src;im.alt=c.name;const d=document.createElement('div');d.innerHTML='<b></b><small></small>';d.querySelector('b').textContent=c.name;d.querySelector('small').textContent=c.franchise+' · '+c.works.length+' artworks';b.append(im,d);b.onclick=()=>openCharacterPage(key);document.getElementById('directory-grid').append(b)});window.scrollTo({top:0,behavior:'smooth'})}
+function openFranchisePage(name){document.querySelector('header .crumb').innerHTML='<span>VELVET</span>　/　 WORLDS　/　 '+name.toUpperCase();browseState.route='explore';browseState.view='worlds';browseState.level='franchise';browseState.franchise=name;browseState.character=null;const f=libraryModel[name];directoryBase(name,f.description+' Select a character to open their complete artwork gallery.',f.characters.length+' CHARACTERS');document.getElementById('browse-breadcrumb').textContent='EXPLORE / WORLDS / '+name.toUpperCase();E.context.hidden=false;document.querySelectorAll('[data-explore]').forEach(b=>b.classList.toggle('active',b.dataset.explore==='worlds'));f.characters.forEach(ch=>{const c=characters[ch.id],b=document.createElement('button');b.className='directory-card';const im=document.createElement('img');im.src=artworkFor(ch.id,0).src;im.alt=c.name;const d=document.createElement('div');d.innerHTML='<b></b><small></small>';d.querySelector('b').textContent=c.name;d.querySelector('small').textContent=c.works.length+' artworks';b.append(im,d);b.onclick=()=>openCharacterPage(ch.id);document.getElementById('directory-grid').append(b)});window.scrollTo({top:0,behavior:'smooth'})}
+function openCharacterPage(key){document.querySelector('header .crumb').innerHTML='<span>VELVET</span>　/　 '+characters[key].franchise.toUpperCase()+'　/　 '+characters[key].name.toUpperCase();browseState.route='explore';browseState.level='character';browseState.character=key;browseState.franchise=characters[key].franchise;E.saved.hidden=true;E.directory.hidden=true;E.subnav.hidden=false;vis(E.showcase,false);vis(E.worldHead,false);vis(E.worlds,false);vis(E.galleryHead,true);vis(E.controls,true);vis(E.grid,true);vis(E.empty,true);E.context.hidden=false;document.getElementById('browse-breadcrumb').textContent='EXPLORE / '+characters[key].franchise.toUpperCase()+' / '+characters[key].name.toUpperCase();document.querySelector('#characters h3').textContent=characters[key].name+' — Artwork';document.querySelector('#characters .muted').textContent='Every artwork saved under this character.';discoveryState.category='character';discoveryState.query='';document.getElementById('search').value='';document.querySelectorAll('#gallery-controls [data-filter]').forEach(b=>{const a=b.dataset.filter==='character';b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});applyGalleryDiscovery();window.scrollTo({top:0,behavior:'smooth'})}
+function browseBack(){if(browseState.level==='character'){if(browseState.view==='characters'){rootCharacters();return}if(browseState.view==='worlds'&&browseState.franchise){openFranchisePage(browseState.franchise);return}rootArtwork();return}if(browseState.level==='franchise'){rootWorlds();return}if(browseState.view==='worlds')rootWorlds();else if(browseState.view==='characters')rootCharacters();else rootArtwork()}
+document.querySelectorAll('.nav [data-route]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.dataset.route==='saved'?routeSaved():rootArtwork()}));
+document.querySelectorAll('[data-explore]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.explore==='worlds')rootWorlds();else if(b.dataset.explore==='characters')rootCharacters();else rootArtwork()}));
+document.getElementById('browse-back').addEventListener('click',browseBack);
+document.querySelectorAll('[data-saved]').forEach(b=>b.addEventListener('click',()=>{browseState.savedView=b.dataset.saved;document.querySelectorAll('[data-saved]').forEach(x=>x.classList.toggle('active',x===b));renderSaved()}));
+document.getElementById('new-collection').addEventListener('click',()=>{const name=prompt('Name your collection:');if(!name||!name.trim())return;browseState.collections.push({name:name.trim(),items:[]});browseState.savedView='collections';document.querySelectorAll('[data-saved]').forEach(x=>x.classList.toggle('active',x.dataset.saved==='collections'));renderSaved()});
+function toggleFavorite(id){if(!id)return;browseState.favorites.has(id)?browseState.favorites.delete(id):browseState.favorites.add(id);refreshFavoriteButtons();if(browseState.route==='saved')renderSaved()}
+function findArtwork(id){return getArtworkRecords().find(x=>x.id===id)}
+function renderSaved(){const host=document.getElementById('saved-content'),count=document.getElementById('saved-count');host.innerHTML='';if(browseState.savedView==='favorites'){const items=[...browseState.favorites].map(findArtwork).filter(Boolean);count.textContent=items.length+' FAVORITES';if(!items.length){host.innerHTML='<div class="saved-empty"><b>No favorites yet.</b>Use the ♡ on any artwork to keep it here.</div>';return}renderSavedGrid(host,items);return}count.textContent=browseState.collections.length+' COLLECTIONS';if(!browseState.collections.length){host.innerHTML='<div class="saved-empty"><b>No collections yet.</b>Create a collection to start grouping artwork.</div>';return}browseState.collections.forEach(col=>{const sec=document.createElement('section'),head=document.createElement('div');sec.style.marginBottom='30px';head.className='section-head';head.innerHTML='<div><h3></h3><div class="muted"></div></div><button class="btn small">Add favorites</button>';head.querySelector('h3').textContent=col.name;head.querySelector('.muted').textContent=col.items.length+' artworks';head.querySelector('button').onclick=()=>{col.items=[...new Set([...col.items,...browseState.favorites])];renderSaved()};sec.append(head);const items=col.items.map(findArtwork).filter(Boolean);if(items.length)renderSavedGrid(sec,items);else{const empty=document.createElement('div');empty.className='saved-empty';empty.textContent='This collection is empty. Add your current favorites.';sec.append(empty)}host.append(sec)})}
+function renderSavedGrid(host,items){const grid=document.createElement('div');grid.className='grid';items.forEach(item=>{const c=document.createElement('article');c.className='art-card';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Open '+item.title+' by '+item.characterName);c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openViewer(item,item.characterId)}});const visual=document.createElement('div');visual.className='art-image';const im=document.createElement('img');im.src=item.src;im.alt=item.title;const heart=document.createElement('button');heart.className='heart';heart.style.opacity='1';heart.textContent=browseState.favorites.has(item.id)?'♥':'♡';heart.onclick=e=>{e.stopPropagation();browseState.favorites.has(item.id)?browseState.favorites.delete(item.id):browseState.favorites.add(item.id);renderSaved()};visual.append(im,heart);const meta=document.createElement('div');meta.className='art-meta';meta.innerHTML='<div><b></b><small></small></div>';meta.querySelector('b').textContent=item.title;meta.querySelector('small').textContent=item.characterName+' · '+item.franchise;c.append(visual,meta);c.onclick=()=>openViewer(item,item.characterId);grid.append(c)});host.append(grid)}
+function refreshFavoriteButtons(){document.querySelectorAll('#artgrid .art-card').forEach(card=>{const id=card.dataset.artworkId,btn=card.querySelector('.heart');if(btn){const saved=browseState.favorites.has(id);btn.textContent=saved?'♥':'♡';btn.setAttribute('aria-pressed',String(saved));btn.style.opacity=saved?'1':''}})}
+document.getElementById('artgrid').addEventListener('click',e=>{const btn=e.target.closest('.heart');if(!btn)return;const id=btn.closest('.art-card')?.dataset.artworkId;if(!id)return;browseState.favorites.has(id)?browseState.favorites.delete(id):browseState.favorites.add(id);refreshFavoriteButtons()});
+document.querySelector('#viewer .viewer-info .btn:not(.primary)').addEventListener('click',e=>{const id=viewerCharacterKey+'-'+(viewerIndex+1);toggleFavorite(id);e.currentTarget.textContent=browseState.favorites.has(id)?'♥ Favorited':'♡ Favorite';e.currentTarget.setAttribute('aria-pressed',String(browseState.favorites.has(id)))});
+document.querySelector('#viewer .viewer-info .btn.primary').addEventListener('click',e=>{const item=artworkFor(viewerCharacterKey,viewerIndex),c=characters[viewerCharacterKey];e.currentTarget.textContent='✓ Ready for Studio';e.currentTarget.title=item.title+' · '+c.name+' · '+c.franchise});
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase(),box=document.getElementById('search-suggestions');box.innerHTML='';
+ if(!q){box.classList.remove('open');return}
+ const matches=[];
+ Object.entries(characters).forEach(([key,c])=>{if((c.name+' '+c.franchise).toLowerCase().includes(q))matches.push({label:c.name,sub:c.franchise+' · Character',run:()=>openCharacterPage(key),rank:0})});
+ Object.values(libraryModel).forEach(f=>{if(f.name.toLowerCase().includes(q))matches.push({label:f.name,sub:'World · '+f.characters.length+' characters',run:()=>openFranchisePage(f.name),rank:1})});
+ getArtworkRecords().forEach(item=>{if((item.title+' '+item.characterName+' '+item.franchise+' '+item.preset).toLowerCase().includes(q))matches.push({label:item.title,sub:item.characterName+' · '+item.franchise+' · Artwork',run:()=>openViewer(item,item.characterId),rank:2})});
+ matches.sort((a,b)=>a.rank-b.rank);
+ matches.slice(0,8).forEach(m=>{const b=document.createElement('button'),label=document.createElement('span'),small=document.createElement('small');label.textContent=m.label;small.textContent=m.sub;b.append(label,small);b.onclick=()=>{box.classList.remove('open');document.getElementById('search').blur();m.run()};box.append(b)});
+ box.classList.toggle('open',matches.length>0)
+ });
+document.addEventListener('click',e=>{if(!e.target.closest('header'))document.getElementById('search-suggestions').classList.remove('open')});
+document.getElementById('franchises').addEventListener('click',e=>{const card=e.target.closest('[data-franchise]');if(card)openFranchisePage(card.dataset.franchise)});
+// B4: category chips refine the current character gallery without leaving its context.
+rootArtwork();refreshFavoriteButtons();
+
+</script></body></html>
